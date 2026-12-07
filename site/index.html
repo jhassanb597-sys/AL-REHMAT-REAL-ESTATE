@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Al Rehmat Real Estate | Premium Properties in Karachi</title>
+<meta name="description" content="Buy, sell and rent verified houses, apartments, plots and commercial properties across DHA, Clifton, Bahria Town and PECHS, Karachi.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a href="#top" class="logo" aria-label="Al Rehmat Real Estate">
+   <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#D4AF37" stroke-width="2.4"><path d="M6 36V16l8-6v26M14 36V8l9-5v33M23 36V14l11 6v16M3 36h34"/><path d="M18 14v3M18 20v3M18 26v3" stroke-width="1.6"/></svg>
+   <span>Al Rehmat<br>Real Estate</span></a>
+  <nav class="links" id="menu" aria-label="Main">
+   <a href="#listings" data-p="sale">Buy</a><a href="#listings" data-p="rent">Rent</a><a href="#areas">Projects</a><a href="#valuation">Property Valuation</a><a href="#about">About Us</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-r">
+   <a class="wa-btn" id="waTop" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.300 1.200-1.800 1.200-.5.100-1 .2-3.200-.7-2.700-1.100-4.400-3.800-4.600-4-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.9 2.100c.1.200.1.400 0 .5l-.4.600-.4.400c-.2.200-.3.300-.1.700.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.2.400-.2.600-.1l2 1c.3.100.5.200.5.300.1.100.1.600-.1 1.100z"/></svg><span>WhatsApp</span></a>
+   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="hero-bg" id="heroBg"></div>
+ <div class="wrap">
+  <h1>Find Your Architectural Sanctuary in Karachi</h1>
+  <p>Trusted property dealings across DHA, Clifton, Bahria Town, PECHS and every prime sector of Karachi.</p>
+ </div>
+</section>
+
+<form class="search" id="sf" onsubmit="return false" aria-label="Property search">
+ <div class="tabs" role="tablist"><button type="button" class="on" data-p="sale">Buy</button><button type="button" data-p="rent">Rent</button></div>
+ <div class="fields">
+  <div class="f"><label for="loc">Location</label><select id="loc"></select></div>
+  <div class="f"><label for="typ">Property type</label><select id="typ"></select></div>
+  <div class="range"><div class="range-top"><span>Price range (PKR)</span><b id="pl"></b></div>
+   <input type="range" id="pmin" min="0" max="9" value="0" aria-label="Minimum price"><input type="range" id="pmax" min="0" max="9" value="9" aria-label="Maximum price"></div>
+  <button class="btn btn-em" id="go">Search</button>
+ </div>
+</form>
+
+<section class="sec" id="listings">
+ <div class="wrap">
+  <div class="sec-h"><h2>Featured Properties</h2></div>
+  <p class="sub" id="cnt"></p>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="sec alt" id="areas">
+ <div class="wrap">
+  <div class="sec-h"><h2>Explore Prime Karachi Neighborhoods</h2></div>
+  <p class="sub">Select an area to see its active listings.</p>
+  <div class="hoods" id="hoods"></div>
+ </div>
+</section>
+
+<section class="sec" id="about">
+ <div class="wrap">
+  <div class="sec-h"><h2>Why Choose Al Rehmat Real Estate</h2></div>
+  <p class="sub">Every deal is handled by people who know Karachi's streets, societies and paperwork.</p>
+  <div class="why">
+   <div><span class="tick">&#10003;</span><h3>Verified Properties</h3><p>Our team inspects each listing in person before it goes live.</p></div>
+   <div><span class="tick">&#10003;</span><h3>Transparent Documentation</h3><p>Clear files, fees and timelines explained before you commit.</p></div>
+   <div><span class="tick">&#10003;</span><h3>100% Legal Verification</h3><p>Title, NOC and society records checked by our legal partners.</p></div>
+   <div><span class="tick">&#10003;</span><h3>Karachi Market Experts</h3><p>A dedicated agent for DHA, Clifton, Bahria Town and PECHS deals.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec alt" id="valuation">
+ <div class="wrap">
+  <div class="val">
+   <div><h2>What is your Karachi property worth today?</h2><p>Request a free market valuation. We compare recent sales in your block and reply within one working day.</p></div>
+   <button class="btn btn-em" data-list="val">Get Free Valuation</button>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer id="contact">
+ <div class="wrap">
+  <div class="fg">
+   <div><h4>Al Rehmat Real Estate</h4><p style="font-size:14.5px">Office 12, 2nd Floor, Khayaban-e-Shamsheer,<br>DHA Phase 5, Karachi 75500, Pakistan</p>
+    <div class="soc"><a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">ig</a><a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">in</a><a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">yt</a></div></div>
+   <div><h4>Quick Links</h4><ul><li><a href="#listings" data-p="sale">Buy</a></li><li><a href="#listings" data-p="rent">Rent</a></li><li><a href="#areas">Projects</a></li><li><a href="#valuation">Property Valuation</a></li></ul></div>
+   <div><h4>Contact</h4><ul><li><a id="telF"></a></li><li><a id="waF" target="_blank" rel="noopener">WhatsApp us</a></li><li><a href="mailto:info@alrehmat.example">info@alrehmat.example</a></li><li>Mon&ndash;Sat, 10am&ndash;7pm</li></ul></div>
+   <div><h4>Newsletter</h4><p style="font-size:14.5px">New Karachi listings and market notes, monthly.</p>
+    <form class="nl" id="nl"><input type="email" required placeholder="Your email" aria-label="Email address"><button class="btn btn-em">Subscribe</button></form><p id="nlm" style="font-size:13px;margin-top:6px;color:var(--gold)"></p></div>
+  </div>
+  <p class="copy">&copy; <span id="yr"></span> Al Rehmat Real Estate. All rights reserved.</p>
+ </div>
+</footer>
+
+<a class="fab" id="waFab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.300 1.200-1.800 1.200-.5.100-1 .2-3.200-.7-2.700-1.100-4.400-3.800-4.600-4-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.9 2.100c.1.200.1.400 0 .5l-.4.600-.4.400c-.2.200-.3.300-.1.700.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.2.400-.2.600-.1l2 1c.3.100.5.200.5.300.1.100.1.600-.1 1.100z"/></svg></a>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="md" id="md"></div></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
