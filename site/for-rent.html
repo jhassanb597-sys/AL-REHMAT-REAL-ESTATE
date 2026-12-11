@@ -178,7 +178,8 @@
               <span>List Rental Property</span>
               <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </button>
-            <a class="btn btn-dark-outline" id="waCta" target="_blank" rel="noopener">Chat on WhatsApp</a>
+            <a class="btn btn-dark-outline" id="waCta" target="_blank" rel="noopener">WhatsApp: 0312 8691830</a>
+            <a class="btn btn-dark-outline" id="waCta2" target="_blank" rel="noopener">WhatsApp: 0331 2259007</a>
           </div>
         </div>
 
@@ -227,8 +228,10 @@
         <div>
           <h4>Contact</h4>
           <ul>
-            <li><a id="telF" href="tel:+923001234567">+92 300 1234567</a></li>
-            <li><a id="waF" target="_blank" rel="noopener">WhatsApp Advisor</a></li>
+            <li><a id="telF" href="tel:+923128691830">+92 312 8691830</a></li>
+            <li><a id="telF2" href="tel:+923312259007">+92 331 2259007</a></li>
+            <li><a id="waF" target="_blank" rel="noopener">WhatsApp: 0312 8691830</a></li>
+            <li><a id="waF2" target="_blank" rel="noopener">WhatsApp: 0331 2259007</a></li>
             <li><a href="mailto:info@alrehmat.example">info@alrehmat.example</a></li>
             <li>Mon&ndash;Sat, 10am&ndash;7pm PKT</li>
           </ul>
@@ -255,11 +258,24 @@
     </div>
   </footer>
 
-  <a class="fab" id="waFab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
-      <path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.2-.7-2.7-1.1-4.4-3.8-4.6-4-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.2.2-.3.3-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.2.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/>
-    </svg>
-  </a>
+  <div class="wa-fab-wrap" id="waFabWrap">
+    <div class="wa-fab-menu" id="waFabMenu" hidden>
+      <div class="wa-fab-head">Chat on WhatsApp</div>
+      <a id="waFab1" target="_blank" rel="noopener">
+        <strong>0312 8691830</strong>
+        <span>WhatsApp Line 1</span>
+      </a>
+      <a id="waFab2" target="_blank" rel="noopener">
+        <strong>0331 2259007</strong>
+        <span>WhatsApp Line 2</span>
+      </a>
+    </div>
+    <button type="button" class="fab" id="waFab" aria-label="Open WhatsApp contact options" aria-expanded="false" aria-controls="waFabMenu">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+        <path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.2-.7-2.7-1.1-4.4-3.8-4.6-4-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.2.2-.3.3-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.2.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/>
+      </svg>
+    </button>
+  </div>
 
   <div class="ov" id="ov" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="md" id="md"></div>

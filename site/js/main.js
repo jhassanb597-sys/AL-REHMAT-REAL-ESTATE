@@ -1,6 +1,8 @@
 /* ===== EDIT ME: your contact details ===== */
-const WA = '923001234567';
-const PHONE = '+92 300 1234567';
+const WA = '923128691830';
+const WA2 = '923312259007';
+const PHONE = '+92 312 8691830';
+const PHONE2 = '+92 331 2259007';
 
 const TL = {
   house: 'House / Bungalow',
@@ -47,7 +49,7 @@ const $$ = s => [...document.querySelectorAll(s)];
 const n2 = (n, d) => +(n).toFixed(d);
 const short = n => n >= 1e7 ? n2(n / 1e7, 2) + ' Cr' : n >= 1e5 ? n2(n / 1e5, 2) + ' Lakh' : n2(n / 1e3, 0) + 'K';
 const fmt = n => n >= 1e7 ? 'PKR ' + n2(n / 1e7, 2) + ' Crore' : n >= 1e5 ? 'PKR ' + n2(n / 1e5, 2) + ' Lakh' : 'PKR ' + n.toLocaleString('en-PK');
-const waLink = m => `https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+const waLink = (m, num = WA) => `https://wa.me/${num}?text=${encodeURIComponent(m)}`;
 
 const pageMode = document.body.dataset.page || 'home';
 const lockedPurpose = pageMode === 'sale' ? 'sale' : pageMode === 'rent' ? 'rent' : null;
@@ -532,6 +534,11 @@ document.addEventListener('keydown', e => {
       budgetPopover.hidden = true;
       budgetBtn.setAttribute('aria-expanded', 'false');
     }
+    const waMenu = $('#waFabMenu');
+    if (waMenu && !waMenu.hidden) {
+      waMenu.hidden = true;
+      $('#waFab').setAttribute('aria-expanded', 'false');
+    }
     closeMenu();
   }
 });
@@ -581,8 +588,9 @@ function details(id) {
     <div style="padding:0 26px 26px">
       ${emi}
       <div class="acts">
-        <a class="btn btn-navy" href="tel:+${WA}">Call Agent</a>
-        <a class="btn btn-primary" target="_blank" rel="noopener" href="${waLink(msg)}">WhatsApp Agent</a>
+        <a class="btn btn-navy" href="tel:+${WA}">Call: 0312 8691830</a>
+        <a class="btn btn-primary" target="_blank" rel="noopener" href="${waLink(msg, WA)}">WhatsApp (0312)</a>
+        <a class="btn btn-line" target="_blank" rel="noopener" href="${waLink(msg, WA2)}">WhatsApp (0331)</a>
       </div>
     </div>
   `);
@@ -630,7 +638,8 @@ function listForm(mode) {
         <h3>Thank you, ${n.split(' ')[0]}</h3>
         <p>We received your ${v ? 'valuation request' : 'property details'}. Want a faster reply? Send it straight to our agent on WhatsApp.</p>
         <div class="acts" style="justify-content:center">
-          <a class="btn btn-primary" target="_blank" rel="noopener" href="${waLink(m)}">Send on WhatsApp</a>
+          <a class="btn btn-primary" target="_blank" rel="noopener" href="${waLink(m, WA)}">WhatsApp: 0312 8691830</a>
+          <a class="btn btn-navy" target="_blank" rel="noopener" href="${waLink(m, WA2)}">WhatsApp: 0331 2259007</a>
           <button type="button" class="btn btn-line" id="okClose">Close</button>
         </div>
       </div>
@@ -674,14 +683,40 @@ $('#burger').addEventListener('click', () => {
 
 $$('#menu a:not([data-list])').forEach(a => a.addEventListener('click', closeMenu));
 
-const hi = waLink('Assalam o Alaikum, I would like to enquire about properties in Karachi.');
-['#waTop', '#waFab', '#waF', '#waCta'].forEach(sel => {
+const hi = waLink('Assalam o Alaikum, I would like to enquire about properties in Karachi.', WA);
+const hi2 = waLink('Assalam o Alaikum, I would like to enquire about properties in Karachi.', WA2);
+['#waTop', '#waF', '#waCta', '#waFab1'].forEach(sel => {
   const el = $(sel);
   if (el) el.href = hi;
 });
+['#waF2', '#waCta2', '#waFab2'].forEach(sel => {
+  const el = $(sel);
+  if (el) el.href = hi2;
+});
+
+const waFab = $('#waFab');
+const waFabMenu = $('#waFabMenu');
+if (waFab && waFabMenu) {
+  waFab.addEventListener('click', e => {
+    e.stopPropagation();
+    const open = waFabMenu.hidden;
+    waFabMenu.hidden = !open;
+    waFab.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', e => {
+    if (!waFabMenu.hidden && !e.target.closest('#waFabWrap')) {
+      waFabMenu.hidden = true;
+      waFab.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
 
 $('#telF').href = 'tel:+' + WA;
 $('#telF').textContent = PHONE;
+if ($('#telF2')) {
+  $('#telF2').href = 'tel:+' + WA2;
+  $('#telF2').textContent = PHONE2;
+}
 $('#yr').textContent = new Date().getFullYear();
 
 $('#nl').addEventListener('submit', e => {
