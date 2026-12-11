@@ -1,107 +1,577 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Al Rehmat Real Estate | Premium Properties in Karachi</title>
-<meta name="description" content="Buy, sell and rent verified houses, apartments, plots and commercial properties across DHA, Clifton, Bahria Town and PECHS, Karachi.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Al-Rehmat Real Estate | Verified Properties in Karachi</title>
+  <meta name="description" content="Buy, sell, and rent verified houses, luxury apartments, residential plots, and commercial properties across DHA, Clifton, Bahria Town, and PECHS, Karachi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header>
- <div class="wrap nav">
-  <a href="#top" class="logo" aria-label="Al Rehmat Real Estate">
-   <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#D4AF37" stroke-width="2.4"><path d="M6 36V16l8-6v26M14 36V8l9-5v33M23 36V14l11 6v16M3 36h34"/><path d="M18 14v3M18 20v3M18 26v3" stroke-width="1.6"/></svg>
-   <span>Al Rehmat<br>Real Estate</span></a>
-  <nav class="links" id="menu" aria-label="Main">
-   <a href="#listings" data-p="sale">Buy</a><a href="#listings" data-p="rent">Rent</a><a href="#areas">Projects</a><a href="#valuation">Property Valuation</a><a href="#about">About Us</a><a href="#contact">Contact</a>
-  </nav>
-  <div class="nav-r">
-   <a class="wa-btn" id="waTop" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.300 1.200-1.800 1.200-.5.100-1 .2-3.200-.7-2.700-1.100-4.400-3.800-4.600-4-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.9 2.100c.1.200.1.400 0 .5l-.4.600-.4.400c-.2.200-.3.300-.1.700.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.2.400-.2.600-.1l2 1c.3.100.5.200.5.300.1.100.1.600-.1 1.100z"/></svg><span>WhatsApp</span></a>
-   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  <a class="skip-link" href="#listings">Skip to properties</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap nav">
+      <a href="#top" class="logo" aria-label="Al-Rehmat Real Estate Home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M3 10.5L12 3.5L21 10.5V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V10.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 21V13.5H15V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="logo-text">Al-Rehmat<small>Real Estate</small></span>
+      </a>
+
+      <nav class="nav-links" id="menu" aria-label="Main Navigation">
+        <a href="#listings" data-p="all">Properties</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#locations">Neighborhoods</a>
+        <a href="#insights">Market Insights</a>
+        <a href="#contact">Contact</a>
+        <div class="mobile-drawer-actions">
+          <button type="button" class="btn btn-ghost-dark" data-list="val">Free Valuation</button>
+          <button type="button" class="btn btn-primary" data-list="list">List Property</button>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-link-btn" data-list="val">Valuation</button>
+        <a class="nav-link-btn nav-wa" id="waTop" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+        <button type="button" class="btn btn-primary btn-sm" data-list="list">List Property</button>
+        <button type="button" class="burger" id="burger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-aura" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-grid">
+          <div class="hero-copy reveal-load">
+            <div class="hero-badge">
+              <span class="badge-dot" aria-hidden="true"></span>
+              <span>Karachi's Trusted Property Advisors</span>
+            </div>
+            <h1>Find Your Dream Home <span class="text-gradient">in Karachi</span></h1>
+            <p class="hero-sub">Discover, compare, and secure verified bungalows, sea-view apartments, residential plots, and commercial spaces across DHA, Clifton, Bahria Town, and PECHS.</p>
+            <div class="hero-stats" aria-label="Key highlights">
+              <div class="hero-stat">
+                <strong>100%</strong>
+                <span>Verified Title &amp; NOC</span>
+              </div>
+              <div class="hero-stat">
+                <strong>17+</strong>
+                <span>Prime Karachi Sectors</span>
+              </div>
+              <div class="hero-stat">
+                <strong>24 hrs</strong>
+                <span>Free Valuation Turnaround</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-showcase reveal-load" style="--delay: 120ms">
+            <div class="hero-frame">
+              <div class="hero-bg" id="heroBg"></div>
+              <div class="hero-frame-overlay" aria-hidden="true"></div>
+            </div>
+
+            <button type="button" class="float-card fc-top" data-quick-id="1" aria-label="Preview 500 Sq. Yds. Designer Bungalow in DHA Phase 6">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=240&q=80" alt="DHA Phase 6 Bungalow" onerror="this.src='assets/images/property-1.svg'">
+              <div>
+                <strong>PKR 18.5 Cr</strong>
+                <span>DHA Phase 6</span>
+              </div>
+            </button>
+
+            <button type="button" class="float-card fc-mid" data-quick-id="2" aria-label="Preview 3-Bed Sea-View Apartment in Clifton Block 4">
+              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=240&q=80" alt="Clifton Sea-View Apartment" onerror="this.src='assets/images/property-2.svg'">
+              <div>
+                <strong>PKR 6.8 Cr</strong>
+                <span>Clifton Block 4</span>
+              </div>
+            </button>
+
+            <button type="button" class="float-card fc-bot" data-quick-id="3" aria-label="Preview 250 Sq. Yds. Modern House in Bahria Town Karachi">
+              <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=240&q=80" alt="Bahria Town Modern House" onerror="this.src='assets/images/property-3.svg'">
+              <div>
+                <strong>PKR 3.2 Cr</strong>
+                <span>Bahria Town</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Elevated Horizontal Search Bar -->
+        <form class="search-dock reveal-load" id="sf" style="--delay: 180ms" onsubmit="return false" aria-label="Search Karachi properties">
+          <div class="search-tabs" role="tablist" aria-label="Listing purpose">
+            <button type="button" role="tab" aria-selected="false" data-p="all">All</button>
+            <button type="button" role="tab" aria-selected="true" class="on" data-p="sale">Buy</button>
+            <button type="button" role="tab" aria-selected="false" data-p="rent">Rent</button>
+          </div>
+
+          <div class="search-fields">
+            <div class="sf-item">
+              <span class="sf-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <div class="sf-control">
+                <label for="loc">Location</label>
+                <select id="loc"></select>
+              </div>
+            </div>
+
+            <div class="sf-item">
+              <span class="sf-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </span>
+              <div class="sf-control">
+                <label for="typ">Property Type</label>
+                <select id="typ"></select>
+              </div>
+            </div>
+
+            <div class="sf-item sf-budget-wrap">
+              <span class="sf-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+              </span>
+              <div class="sf-control">
+                <span class="sf-label">Budget (PKR)</span>
+                <button type="button" class="budget-trigger" id="budgetBtn" aria-expanded="false" aria-controls="budgetPopover">
+                  <b id="pl">All Budgets</b>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+              </div>
+
+              <div class="budget-popover" id="budgetPopover" hidden>
+                <div class="budget-pop-head">
+                  <span>Price Range (PKR)</span>
+                  <button type="button" class="budget-reset" id="budgetReset">Reset</button>
+                </div>
+                <div class="budget-sliders">
+                  <label class="slider-row">
+                    <span>Min: <strong id="pminLabel">50 Lakh</strong></span>
+                    <input type="range" id="pmin" min="0" max="9" value="0" aria-label="Minimum price">
+                  </label>
+                  <label class="slider-row">
+                    <span>Max: <strong id="pmaxLabel">50 Cr</strong></span>
+                    <input type="range" id="pmax" min="0" max="9" value="9" aria-label="Maximum price">
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary search-submit" id="go">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span>Search</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Featured / Popular Properties Dark Navy Section -->
+    <section class="sec sec-dark" id="listings">
+      <div class="wrap">
+        <div class="sec-head-split reveal">
+          <div>
+            <span class="eyebrow eyebrow-cyan">Featured Listings</span>
+            <h2>Popular Properties</h2>
+            <p class="sec-sub-dark" id="cnt">Verified residential and commercial listings across Karachi.</p>
+          </div>
+
+          <div class="listings-controls">
+            <div class="filter-pills" role="group" aria-label="Quick property status filter">
+              <button type="button" class="pill-btn" data-p="all">All</button>
+              <button type="button" class="pill-btn on" data-p="sale">For Sale</button>
+              <button type="button" class="pill-btn" data-p="rent">For Rent</button>
+              <button type="button" class="pill-btn" id="savedFilterBtn" aria-pressed="false">Saved (<span id="savedCount">0</span>)</button>
+            </div>
+            <button type="button" class="btn btn-dark-outline" id="viewAllBtn">
+              <span>View All Properties</span>
+              <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="prop-grid" id="grid"></div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us / Key Capabilities Grid -->
+    <section class="sec sec-light" id="why-us">
+      <div class="wrap">
+        <div class="sec-head-center reveal">
+          <span class="eyebrow">Why Choose Us</span>
+          <h2>Everything You Need to Find the Perfect Property</h2>
+          <p class="sec-sub">Modern search tools backed by seasoned Karachi real estate advisors who verify every file in person.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal" style="--stagger-index: 0">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <h3>Smart Property Search</h3>
+            <p>Filter verified homes, apartments, and plots across DHA, Clifton, Bahria Town, and PECHS by exact PKR budget.</p>
+          </article>
+
+          <article class="feature-card reveal" style="--stagger-index: 1">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3>In-Person Inspections</h3>
+            <p>Our field team inspects construction quality, utilities, and street frontage before any listing goes live.</p>
+          </article>
+
+          <article class="feature-card reveal" style="--stagger-index: 2">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <h3>Karachi Market Insights</h3>
+            <p>Compare block-level pricing trends and rental yields so you buy or invest with clear market benchmarks.</p>
+          </article>
+
+          <article class="feature-card reveal" style="--stagger-index: 3">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <h3>100% Legal Verification</h3>
+            <p>Title documents, society NOCs, and transfer records are reviewed by trusted property legal specialists.</p>
+          </article>
+
+          <article class="feature-card reveal" style="--stagger-index: 4">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Dedicated Area Advisors</h3>
+            <p>Work with local specialists who know every phase, lane, and upcoming development in your chosen society.</p>
+          </article>
+
+          <article class="feature-card reveal" style="--stagger-index: 5">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <h3>Instant WhatsApp &amp; Tools</h3>
+            <p>Calculate monthly bank installments, save shortlists, and book site visits straight from your phone.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location Discovery Split Section -->
+    <section class="sec sec-tint" id="locations">
+      <div class="wrap split-layout">
+        <div class="split-copy reveal">
+          <span class="eyebrow">Explore Anywhere</span>
+          <h2>Discover Properties in Prime Karachi Locations</h2>
+          <p class="sec-sub">Select a neighborhood pin on the map or pick an area below to preview standout listings and jump straight to active inventory.</p>
+
+          <div class="highlight-list">
+            <div class="highlight-item">
+              <span class="highlight-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+              </span>
+              <div>
+                <h3>Interactive Society Explorer</h3>
+                <p>Compare DHA phases, Clifton blocks, PECHS, Scheme 33, and Bahria Town side by side.</p>
+              </div>
+            </div>
+
+            <div class="highlight-item">
+              <span class="highlight-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              </span>
+              <div>
+                <h3>Smart Phase &amp; Type Filters</h3>
+                <p>Jump straight into active bungalows, apartments, or plots tailored to each neighborhood.</p>
+              </div>
+            </div>
+
+            <div class="highlight-item">
+              <span class="highlight-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              <div>
+                <h3>Neighborhood Insights</h3>
+                <p>Get clarity on utilities, security, schools, and road access before scheduling a tour.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hood-pills" id="hoods" aria-label="Quick neighborhood filter"></div>
+        </div>
+
+        <div class="split-visual reveal" style="--delay: 120ms">
+          <div class="map-explorer">
+            <div class="map-canvas" aria-label="Interactive Karachi neighborhood map">
+              <!-- Stylized Karachi Sectors Map SVG -->
+              <svg class="map-svg" viewBox="0 0 560 440" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="560" height="440" fill="#EDF5FA"/>
+                <!-- Subtle coastal water -->
+                <path d="M0 320 C95 305, 175 350, 260 390 C320 418, 390 425, 560 410 L560 440 L0 440 Z" fill="#D4ECF7"/>
+                <path d="M0 345 C95 330, 175 370, 260 406 C320 432, 410 436, 560 422 L560 440 L0 440 Z" fill="#BFE2F3"/>
+                <!-- Grid / city blocks -->
+                <g stroke="#D9E8F2" stroke-width="1.2">
+                  <path d="M40 40 H520 M40 95 H520 M40 150 H520 M40 205 H520 M40 260 H520"/>
+                  <path d="M80 20 V360 M160 20 V360 M240 20 V370 M320 20 V385 M400 20 V395 M480 20 V395"/>
+                </g>
+                <!-- Major corridors -->
+                <path d="M24 275 Q160 220 295 190 T535 100" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+                <path d="M24 275 Q160 220 295 190 T535 100" stroke="#CBDCE8" stroke-width="3" stroke-dasharray="8 6" stroke-linecap="round"/>
+                <path d="M125 320 Q180 210 215 110 T280 24" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+                <path d="M210 345 Q285 265 365 235 T520 250" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+                <!-- Green parks -->
+                <rect x="175" y="130" width="46" height="32" rx="8" fill="#D5EFE3"/>
+                <rect x="338" y="146" width="52" height="36" rx="8" fill="#D5EFE3"/>
+                <circle cx="98" cy="212" r="22" fill="#D5EFE3"/>
+                <!-- Sector Labels -->
+                <text x="86" y="295" fill="#6B859E" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">CLIFTON</text>
+                <text x="195" y="318" fill="#6B859E" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">DHA KARACHI</text>
+                <text x="230" y="165" fill="#6B859E" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">PECHS</text>
+                <text x="345" y="112" fill="#6B859E" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">GULSHAN / SCHEME 33</text>
+                <text x="415" y="64" fill="#6B859E" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">BAHRIA TOWN</text>
+              </svg>
+
+              <div class="map-pins" id="mapPins"></div>
+            </div>
+
+            <div class="map-preview" id="mapPreview"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Analytics / Market Insights Split Section -->
+    <section class="sec sec-light" id="insights">
+      <div class="wrap split-layout split-analytics">
+        <div class="split-visual reveal">
+          <div class="analytics-card">
+            <div class="analytics-top">
+              <div class="analytics-brand">
+                <span class="analytics-dot"></span>
+                <span>Al-Rehmat Market Pulse</span>
+              </div>
+              <div class="analytics-tabs" role="tablist" aria-label="Select neighborhood analytics">
+                <button type="button" class="on" data-zone="dha">DHA</button>
+                <button type="button" data-zone="clifton">Clifton</button>
+                <button type="button" data-zone="bahria">Bahria</button>
+              </div>
+            </div>
+
+            <div class="analytics-kpis" id="analyticsKpis"></div>
+
+            <div class="analytics-chart-box">
+              <div class="chart-head">
+                <div>
+                  <strong id="chartTitle">DHA Phase 5–8 Price Trend</strong>
+                  <span id="chartSub">6-month verified transaction index</span>
+                </div>
+                <span class="chart-trend" id="chartTrend">+8.4% YoY</span>
+              </div>
+              <div class="chart-svg-wrap" id="analyticsChart"></div>
+            </div>
+
+            <div class="analytics-mini-card" id="analyticsMini"></div>
+          </div>
+        </div>
+
+        <div class="split-copy reveal" style="--delay: 120ms">
+          <span class="eyebrow">Real Data, Smarter Deals</span>
+          <h2>Transparent Market Insights &amp; Property Valuations</h2>
+          <p class="sec-sub">Whether you are buying a family bungalow or pricing your plot for sale, we back every recommendation with recent block-level comparables in Karachi.</p>
+
+          <ul class="check-list">
+            <li>
+              <span class="check-badge" aria-hidden="true">&#10003;</span>
+              <span>Recent sale &amp; rental benchmarks by phase and block</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">&#10003;</span>
+              <span>Built-in monthly installment &amp; down-payment estimator</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">&#10003;</span>
+              <span>Clear documentation, transfer fees, and NOC timelines</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">&#10003;</span>
+              <span>24-hour complimentary valuation by area specialists</span>
+            </li>
+          </ul>
+
+          <div class="split-cta">
+            <button type="button" class="btn btn-primary" data-list="val">
+              <span>Get Free Valuation</span>
+              <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Client Testimonials Grid -->
+    <section class="sec sec-soft" id="testimonials">
+      <div class="wrap">
+        <div class="sec-head-center reveal">
+          <span class="eyebrow">Client Stories</span>
+          <h2>What Our Clients Say</h2>
+          <p class="sec-sub">Families, overseas Pakistanis, and commercial investors who trusted Al-Rehmat Real Estate across Karachi.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card reveal" style="--stagger-index: 0">
+            <div class="t-top">
+              <div class="t-avatar">TM</div>
+              <div>
+                <h3>Tariq Mahmood</h3>
+                <span>Homebuyer &middot; DHA Phase 6</span>
+              </div>
+            </div>
+            <p class="t-quote">&ldquo;Al-Rehmat made buying our 500 Sq. Yds. bungalow effortless. Their team verified every DHA transfer document upfront and negotiated a transparent closing.&rdquo;</p>
+            <div class="t-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </article>
+
+          <article class="testimonial-card reveal" style="--stagger-index: 1">
+            <div class="t-top">
+              <div class="t-avatar">AS</div>
+              <div>
+                <h3>Ayesha Siddiqui</h3>
+                <span>Investor &middot; Clifton Block 4</span>
+              </div>
+            </div>
+            <p class="t-quote">&ldquo;From virtual walkthroughs while I was abroad to finalizing our sea-view apartment lease, their market insights and responsiveness saved us weeks.&rdquo;</p>
+            <div class="t-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </article>
+
+          <article class="testimonial-card reveal" style="--stagger-index: 2">
+            <div class="t-top">
+              <div class="t-avatar">KQ</div>
+              <div>
+                <h3>Kamran Qureshi</h3>
+                <span>Property Owner &middot; Bahria Town</span>
+              </div>
+            </div>
+            <p class="t-quote">&ldquo;Their free valuation was spot-on with recent block sales. We received qualified buyers within days and closed at full market value.&rdquo;</p>
+            <div class="t-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Dark CTA Banner -->
+    <section class="cta-band" id="valuation">
+      <div class="cta-wave" aria-hidden="true"></div>
+      <div class="wrap cta-grid reveal">
+        <div class="cta-copy">
+          <span class="eyebrow eyebrow-cyan">Ready to Buy, Sell or Rent?</span>
+          <h2>Your Ideal Karachi Property Is Just One Click Away</h2>
+          <p>Request a free 24-hour market valuation, list your home with verified buyers, or speak directly with a Karachi property advisor on WhatsApp.</p>
+          <div class="cta-actions">
+            <button type="button" class="btn btn-cyan-light" data-list="val">
+              <span>Get Free Valuation</span>
+              <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+            <a class="btn btn-dark-outline" id="waCta" target="_blank" rel="noopener">Chat on WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="cta-visual">
+          <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85" alt="Illuminated modern villa at dusk" loading="lazy" onerror="this.src='assets/images/hero.svg'">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="logo logo-footer" aria-label="Al-Rehmat Real Estate">
+            <span class="logo-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M3 10.5L12 3.5L21 10.5V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V10.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 21V13.5H15V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="logo-text">Al-Rehmat<small>Real Estate</small></span>
+          </a>
+          <p class="footer-addr">Office 12, 2nd Floor, Khayaban-e-Shamsheer,<br>DHA Phase 5, Karachi 75500, Pakistan</p>
+          <div class="soc">
+            <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#listings" data-p="sale">Buy Property</a></li>
+            <li><a href="#listings" data-p="rent">Rent Property</a></li>
+            <li><a href="#locations">Karachi Neighborhoods</a></li>
+            <li><a href="#insights">Market Insights</a></li>
+            <li><a href="#valuation" data-list="val">Property Valuation</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a id="telF" href="tel:+923001234567">+92 300 1234567</a></li>
+            <li><a id="waF" target="_blank" rel="noopener">WhatsApp Advisor</a></li>
+            <li><a href="mailto:info@alrehmat.example">info@alrehmat.example</a></li>
+            <li>Mon&ndash;Sat, 10am&ndash;7pm PKT</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Market Digest</h4>
+          <p class="footer-note">New verified Karachi listings and price notes, once a month.</p>
+          <form class="nl" id="nl">
+            <input type="email" required placeholder="Your email address" aria-label="Email address">
+            <button type="submit" class="btn btn-cyan-light">Subscribe</button>
+          </form>
+          <p id="nlm" class="nl-msg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="yr"></span> Al-Rehmat Real Estate. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#why-us">Legal Verification</a>
+          <a href="#contact">DHA Phase 5 Office</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a class="fab" id="waFab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+      <path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.2-.7-2.7-1.1-4.4-3.8-4.6-4-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.2.2-.3.3-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.2.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/>
+    </svg>
+  </a>
+
+  <div class="ov" id="ov" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="md" id="md"></div>
   </div>
- </div>
-</header>
 
-<main id="top">
-<section class="hero">
- <div class="hero-bg" id="heroBg"></div>
- <div class="wrap">
-  <h1>Find Your Architectural Sanctuary in Karachi</h1>
-  <p>Trusted property dealings across DHA, Clifton, Bahria Town, PECHS and every prime sector of Karachi.</p>
- </div>
-</section>
-
-<form class="search" id="sf" onsubmit="return false" aria-label="Property search">
- <div class="tabs" role="tablist"><button type="button" class="on" data-p="sale">Buy</button><button type="button" data-p="rent">Rent</button></div>
- <div class="fields">
-  <div class="f"><label for="loc">Location</label><select id="loc"></select></div>
-  <div class="f"><label for="typ">Property type</label><select id="typ"></select></div>
-  <div class="range"><div class="range-top"><span>Price range (PKR)</span><b id="pl"></b></div>
-   <input type="range" id="pmin" min="0" max="9" value="0" aria-label="Minimum price"><input type="range" id="pmax" min="0" max="9" value="9" aria-label="Maximum price"></div>
-  <button class="btn btn-em" id="go">Search</button>
- </div>
-</form>
-
-<section class="sec" id="listings">
- <div class="wrap">
-  <div class="sec-h"><h2>Featured Properties</h2></div>
-  <p class="sub" id="cnt"></p>
-  <div class="grid" id="grid"></div>
- </div>
-</section>
-
-<section class="sec alt" id="areas">
- <div class="wrap">
-  <div class="sec-h"><h2>Explore Prime Karachi Neighborhoods</h2></div>
-  <p class="sub">Select an area to see its active listings.</p>
-  <div class="hoods" id="hoods"></div>
- </div>
-</section>
-
-<section class="sec" id="about">
- <div class="wrap">
-  <div class="sec-h"><h2>Why Choose Al Rehmat Real Estate</h2></div>
-  <p class="sub">Every deal is handled by people who know Karachi's streets, societies and paperwork.</p>
-  <div class="why">
-   <div><span class="tick">&#10003;</span><h3>Verified Properties</h3><p>Our team inspects each listing in person before it goes live.</p></div>
-   <div><span class="tick">&#10003;</span><h3>Transparent Documentation</h3><p>Clear files, fees and timelines explained before you commit.</p></div>
-   <div><span class="tick">&#10003;</span><h3>100% Legal Verification</h3><p>Title, NOC and society records checked by our legal partners.</p></div>
-   <div><span class="tick">&#10003;</span><h3>Karachi Market Experts</h3><p>A dedicated agent for DHA, Clifton, Bahria Town and PECHS deals.</p></div>
-  </div>
- </div>
-</section>
-
-<section class="sec alt" id="valuation">
- <div class="wrap">
-  <div class="val">
-   <div><h2>What is your Karachi property worth today?</h2><p>Request a free market valuation. We compare recent sales in your block and reply within one working day.</p></div>
-   <button class="btn btn-em" data-list="val">Get Free Valuation</button>
-  </div>
- </div>
-</section>
-</main>
-
-<footer id="contact">
- <div class="wrap">
-  <div class="fg">
-   <div><h4>Al Rehmat Real Estate</h4><p style="font-size:14.5px">Office 12, 2nd Floor, Khayaban-e-Shamsheer,<br>DHA Phase 5, Karachi 75500, Pakistan</p>
-    <div class="soc"><a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">ig</a><a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">in</a><a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">yt</a></div></div>
-   <div><h4>Quick Links</h4><ul><li><a href="#listings" data-p="sale">Buy</a></li><li><a href="#listings" data-p="rent">Rent</a></li><li><a href="#areas">Projects</a></li><li><a href="#valuation">Property Valuation</a></li></ul></div>
-   <div><h4>Contact</h4><ul><li><a id="telF"></a></li><li><a id="waF" target="_blank" rel="noopener">WhatsApp us</a></li><li><a href="mailto:info@alrehmat.example">info@alrehmat.example</a></li><li>Mon&ndash;Sat, 10am&ndash;7pm</li></ul></div>
-   <div><h4>Newsletter</h4><p style="font-size:14.5px">New Karachi listings and market notes, monthly.</p>
-    <form class="nl" id="nl"><input type="email" required placeholder="Your email" aria-label="Email address"><button class="btn btn-em">Subscribe</button></form><p id="nlm" style="font-size:13px;margin-top:6px;color:var(--gold)"></p></div>
-  </div>
-  <p class="copy">&copy; <span id="yr"></span> Al Rehmat Real Estate. All rights reserved.</p>
- </div>
-</footer>
-
-<a class="fab" id="waFab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.300 1.200-1.800 1.200-.5.100-1 .2-3.200-.7-2.700-1.100-4.400-3.800-4.600-4-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.9 2.100c.1.200.1.400 0 .5l-.4.600-.4.400c-.2.200-.3.300-.1.700.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.2.400-.2.600-.1l2 1c.3.100.5.200.5.300.1.100.1.600-.1 1.100z"/></svg></a>
-
-<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="md" id="md"></div></div>
-
-<script src="js/main.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
