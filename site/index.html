@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="home">
   <a class="skip-link" href="#listings">Skip to properties</a>
 
   <header class="site-header" id="siteHeader">
@@ -26,7 +26,27 @@
       </a>
 
       <nav class="nav-links" id="menu" aria-label="Main Navigation">
-        <a href="#listings" data-p="all">Properties</a>
+        <div class="nav-dropdown" id="propDropdown">
+          <div class="nav-dropdown-trigger-row">
+            <a href="#listings" class="nav-dropdown-link" data-p="all">
+              <span>Properties</span>
+              <svg class="chev-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-controls="propSubmenu" aria-label="Toggle Properties submenu">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="nav-dropdown-menu" id="propSubmenu" role="menu">
+            <a href="for-sale.html" role="menuitem">
+              <span class="dd-title">Properties for Sale</span>
+              <span class="dd-desc">Bungalows, apartments &amp; plots</span>
+            </a>
+            <a href="for-rent.html" role="menuitem">
+              <span class="dd-title">Properties for Rent</span>
+              <span class="dd-desc">Homes, flats &amp; office spaces</span>
+            </a>
+          </div>
+        </div>
         <a href="#why-us">Why Us</a>
         <a href="#locations">Neighborhoods</a>
         <a href="#insights">Market Insights</a>
@@ -523,8 +543,8 @@
         <div>
           <h4>Quick Links</h4>
           <ul>
-            <li><a href="#listings" data-p="sale">Buy Property</a></li>
-            <li><a href="#listings" data-p="rent">Rent Property</a></li>
+            <li><a href="for-sale.html">Properties for Sale</a></li>
+            <li><a href="for-rent.html">Properties for Rent</a></li>
             <li><a href="#locations">Karachi Neighborhoods</a></li>
             <li><a href="#insights">Market Insights</a></li>
             <li><a href="#valuation" data-list="val">Property Valuation</a></li>

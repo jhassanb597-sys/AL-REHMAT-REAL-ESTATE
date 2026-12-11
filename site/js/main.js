@@ -49,7 +49,9 @@ const short = n => n >= 1e7 ? n2(n / 1e7, 2) + ' Cr' : n >= 1e5 ? n2(n / 1e5, 2)
 const fmt = n => n >= 1e7 ? 'PKR ' + n2(n / 1e7, 2) + ' Crore' : n >= 1e5 ? 'PKR ' + n2(n / 1e5, 2) + ' Lakh' : 'PKR ' + n.toLocaleString('en-PK');
 const waLink = m => `https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
 
-let pur = 'sale';
+const pageMode = document.body.dataset.page || 'home';
+const lockedPurpose = pageMode === 'sale' ? 'sale' : pageMode === 'rent' ? 'rent' : null;
+let pur = lockedPurpose || 'sale';
 let onlySaved = false;
 let lastFocus = null;
 
@@ -184,18 +186,21 @@ function render() {
 }
 
 function setPur(p, keepFilters = true) {
-  pur = p;
+  pur = lockedPurpose || p;
   $$('.search-tabs button[data-p], .filter-pills button[data-p]').forEach(b => {
-    const active = b.dataset.p === p;
+    const active = b.dataset.p === pur;
     b.classList.toggle('on', active);
     if (b.hasAttribute('aria-selected')) b.setAttribute('aria-selected', String(active));
   });
+  const resetBtn = $('#resetPageBtn');
+  if (resetBtn) resetBtn.classList.toggle('on', !onlySaved);
   if (!keepFilters) {
     L.value = '';
     T.value = '';
     onlySaved = false;
     $('#savedFilterBtn').classList.remove('on');
     $('#savedFilterBtn').setAttribute('aria-pressed', 'false');
+    if (resetBtn) resetBtn.classList.add('on');
   }
   A.value = 0;
   B.value = 9;
@@ -222,15 +227,27 @@ $('#savedFilterBtn').addEventListener('click', () => {
   onlySaved = !onlySaved;
   $('#savedFilterBtn').classList.toggle('on', onlySaved);
   $('#savedFilterBtn').setAttribute('aria-pressed', String(onlySaved));
-  if (onlySaved) pur = 'all';
+  if (onlySaved) pur = lockedPurpose || 'all';
+  const resetBtn = $('#resetPageBtn');
+  if (resetBtn) resetBtn.classList.toggle('on', !onlySaved);
   $$('.search-tabs button[data-p], .filter-pills button[data-p]').forEach(b => b.classList.toggle('on', !onlySaved && b.dataset.p === pur));
   render();
 });
 
-$('#viewAllBtn').addEventListener('click', () => {
-  setPur('all', false);
-  $('#listings').scrollIntoView({ behavior: 'smooth' });
-});
+const viewAllBtn = $('#viewAllBtn');
+if (viewAllBtn) {
+  viewAllBtn.addEventListener('click', () => {
+    setPur('all', false);
+    $('#listings').scrollIntoView({ behavior: 'smooth' });
+  });
+}
+
+const resetPageBtn = $('#resetPageBtn');
+if (resetPageBtn) {
+  resetPageBtn.addEventListener('click', () => {
+    setPur(lockedPurpose || 'all', false);
+  });
+}
 
 [L, T].forEach(el => el.addEventListener('change', render));
 
@@ -290,7 +307,7 @@ $('#grid').addEventListener('click', e => {
   }
 
   if (e.target.id === 'rst') {
-    setPur('all', false);
+    setPur(lockedPurpose || 'all', false);
   }
 });
 
@@ -310,6 +327,7 @@ const HOOD_DATA = [
 let activeHood = HOOD_DATA[0].key;
 
 function renderMapExplorer() {
+  if (!$('#hoods') || !$('#mapPins') || !$('#mapPreview')) return;
   const current = HOOD_DATA.find(h => h.key === activeHood) || HOOD_DATA[0];
   const prop = P.find(p => p.id === current.propId) || P[0];
 
@@ -346,25 +364,27 @@ function handleHoodSelect(e) {
   renderMapExplorer();
 }
 
-$('#hoods').addEventListener('click', handleHoodSelect);
-$('#mapPins').addEventListener('click', handleHoodSelect);
+if ($('#hoods')) $('#hoods').addEventListener('click', handleHoodSelect);
+if ($('#mapPins')) $('#mapPins').addEventListener('click', handleHoodSelect);
 
-$('#mapPreview').addEventListener('click', e => {
-  const d = e.target.closest('[data-map-detail]');
-  if (d) {
-    details(+d.dataset.mapDetail);
-    return;
-  }
-  const f = e.target.closest('[data-map-filter]');
-  if (f) {
-    L.value = f.dataset.mapFilter;
-    T.value = '';
-    const hasSale = P.some(p => p.p === 'sale' && p.loc.startsWith(L.value));
-    const hasRent = P.some(p => p.p === 'rent' && p.loc.startsWith(L.value));
-    setPur(hasSale ? 'sale' : hasRent ? 'rent' : 'all');
-    $('#listings').scrollIntoView({ behavior: 'smooth' });
-  }
-});
+if ($('#mapPreview')) {
+  $('#mapPreview').addEventListener('click', e => {
+    const d = e.target.closest('[data-map-detail]');
+    if (d) {
+      details(+d.dataset.mapDetail);
+      return;
+    }
+    const f = e.target.closest('[data-map-filter]');
+    if (f) {
+      L.value = f.dataset.mapFilter;
+      T.value = '';
+      const hasSale = P.some(p => p.p === 'sale' && p.loc.startsWith(L.value));
+      const hasRent = P.some(p => p.p === 'rent' && p.loc.startsWith(L.value));
+      setPur(hasSale ? 'sale' : hasRent ? 'rent' : 'all');
+      $('#listings').scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+}
 
 /* Analytics Market Pulse Widget */
 const ZONE_METRICS = {
@@ -413,6 +433,7 @@ const ZONE_METRICS = {
 };
 
 function renderAnalytics(zone = 'dha') {
+  if (!$('#analyticsChart')) return;
   const data = ZONE_METRICS[zone] || ZONE_METRICS.dha;
   $('#chartTitle').textContent = data.title;
   $('#chartSub').textContent = data.sub;
@@ -463,17 +484,21 @@ function renderAnalytics(zone = 'dha') {
   `;
 }
 
-$('.analytics-tabs').addEventListener('click', e => {
-  const btn = e.target.closest('button[data-zone]');
-  if (!btn) return;
-  $$('.analytics-tabs button').forEach(b => b.classList.toggle('on', b === btn));
-  renderAnalytics(btn.dataset.zone);
-});
+if ($('.analytics-tabs')) {
+  $('.analytics-tabs').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-zone]');
+    if (!btn) return;
+    $$('.analytics-tabs button').forEach(b => b.classList.toggle('on', b === btn));
+    renderAnalytics(btn.dataset.zone);
+  });
+}
 
-$('#analyticsMini').addEventListener('click', e => {
-  const btn = e.target.closest('[data-analytics-prop]');
-  if (btn) details(+btn.dataset.analyticsProp);
-});
+if ($('#analyticsMini')) {
+  $('#analyticsMini').addEventListener('click', e => {
+    const btn = e.target.closest('[data-analytics-prop]');
+    if (btn) details(+btn.dataset.analyticsProp);
+  });
+}
 
 /* Modals */
 const ov = $('#ov');
@@ -622,10 +647,24 @@ $$('[data-list]').forEach(b => {
   });
 });
 
-/* Menu, Contact Links & Newsletter */
+/* Menu, Dropdown, Contact Links & Newsletter */
+const propDropdown = $('#propDropdown');
+const propToggle = propDropdown ? propDropdown.querySelector('.nav-dropdown-toggle') : null;
+
 function closeMenu() {
   $('#menu').classList.remove('open');
   $('#burger').setAttribute('aria-expanded', 'false');
+  if (propDropdown && propToggle) {
+    propDropdown.classList.remove('open');
+    propToggle.setAttribute('aria-expanded', 'false');
+  }
+}
+
+if (propToggle) {
+  propToggle.addEventListener('click', () => {
+    const open = propDropdown.classList.toggle('open');
+    propToggle.setAttribute('aria-expanded', String(open));
+  });
 }
 
 $('#burger').addEventListener('click', () => {
