@@ -751,7 +751,35 @@ function initReveals() {
   targets.forEach(el => observer.observe(el));
 }
 
+function initHeroParallax() {
+  const hero = $('.hero');
+  const layers = $$('.parallax-layer');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!hero || reduced || window.innerWidth < 768) return;
+
+  hero.addEventListener('mousemove', e => {
+    const { clientX, clientY } = e;
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2;
+
+    layers.forEach(layer => {
+      const speed = parseFloat(layer.dataset.speed) || 0.02;
+      const x = (clientX - centerX) * speed;
+      const y = (clientY - centerY) * speed;
+      layer.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    });
+  });
+
+  hero.addEventListener('mouseleave', () => {
+    layers.forEach(layer => {
+      layer.style.transform = 'translate3d(0, 0, 0)';
+    });
+  });
+}
+
 render();
 renderMapExplorer();
 renderAnalytics('dha');
 initReveals();
+initHeroParallax();
