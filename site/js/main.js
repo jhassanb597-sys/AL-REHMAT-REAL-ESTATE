@@ -753,27 +753,41 @@ function initReveals() {
 
 function initHeroParallax() {
   const hero = $('.hero');
-  const layers = $$('.parallax-layer');
+  const cards = $$('.float-card[data-depth]');
+  const pointerFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (!hero || reduced || window.innerWidth < 768) return;
+  if (!hero || reduced || !pointerFine || !cards.length) return;
 
-  hero.addEventListener('mousemove', e => {
-    const { clientX, clientY } = e;
-    const centerX = window.innerWidth / 2;
-    const centerY = window.innerHeight / 2;
+  let frame = 0;
+  let pointerX = 0;
+  let pointerY = 0;
 
-    layers.forEach(layer => {
-      const speed = parseFloat(layer.dataset.speed) || 0.02;
-      const x = (clientX - centerX) * speed;
-      const y = (clientY - centerY) * speed;
-      layer.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+  const updateCards = () => {
+    frame = 0;
+    const bounds = hero.getBoundingClientRect();
+    const offsetX = pointerX - (bounds.left + bounds.width / 2);
+    const offsetY = pointerY - (bounds.top + bounds.height / 2);
+
+    cards.forEach(card => {
+      const depth = Number(card.dataset.depth) || 0;
+      card.style.setProperty('--parallax-x', `${offsetX * depth * 0.5}px`);
+      card.style.setProperty('--parallax-y', `${offsetY * depth * 0.5}px`);
     });
+  };
+
+  hero.addEventListener('pointermove', event => {
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (!frame) frame = requestAnimationFrame(updateCards);
   });
 
-  hero.addEventListener('mouseleave', () => {
-    layers.forEach(layer => {
-      layer.style.transform = 'translate3d(0, 0, 0)';
+  hero.addEventListener('pointerleave', () => {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    cards.forEach(card => {
+      card.style.setProperty('--parallax-x', '0px');
+      card.style.setProperty('--parallax-y', '0px');
     });
   });
 }
