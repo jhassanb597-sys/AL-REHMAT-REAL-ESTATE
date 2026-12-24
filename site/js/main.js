@@ -26,15 +26,15 @@ const LOCS = [
 
 /* img: optional real photo URL or local path in assets/images/. Fallback SVG renders automatically if offline. */
 const P = [
-  { id: 1, t: '500 Sq. Yds. Designer Bungalow', p: 'sale', ty: 'house', loc: 'KN Gohar Green City', pr: 185e6, bd: 6, bt: 6, ar: '500 Sq. Yds.', img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85' },
-  { id: 2, t: '3-Bed Sea-View Apartment', p: 'sale', ty: 'apartment', loc: 'Gohar Complex', pr: 68e6, bd: 3, bt: 3, ar: '2,400 Sq. Ft.', img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85' },
-  { id: 3, t: '250 Sq. Yds. Modern House', p: 'sale', ty: 'house', loc: 'Gohar Green Corner', pr: 32e6, bd: 4, bt: 4, ar: '250 Sq. Yds.', img: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85' },
-  { id: 4, t: 'Commercial Plot, Main Road', p: 'sale', ty: 'plot', loc: 'PECHS Block 6', pr: 12e7, bd: 0, bt: 0, ar: '400 Sq. Yds.', img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85' },
-  { id: 5, t: '3-Bed Luxury Apartment', p: 'sale', ty: 'apartment', loc: 'Gulshan-e-Iqbal Block 13', pr: 165e5, bd: 3, bt: 3, ar: '1,850 Sq. Ft.', img: 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85' },
-  { id: 6, t: '400 Sq. Yds. Residential Plot', p: 'sale', ty: 'plot', loc: 'Scheme 33', pr: 24e6, bd: 0, bt: 0, ar: '400 Sq. Yds.', img: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=85' },
-  { id: 7, t: 'Corner House with Lawn', p: 'rent', ty: 'house', loc: 'KN Gohar Green City', pr: 5e5, bd: 5, bt: 5, ar: '500 Sq. Yds.', img: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85' },
-  { id: 8, t: 'Furnished 2-Bed Flat', p: 'rent', ty: 'apartment', loc: 'Gohar Complex', pr: 35e4, bd: 2, bt: 2, ar: '1,600 Sq. Ft.', img: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85' },
-  { id: 9, t: 'Ground-Floor Office Space', p: 'rent', ty: 'commercial', loc: 'Gulistan-e-Johar Block 14', pr: 2e5, bd: 0, bt: 2, ar: '2,200 Sq. Ft.', img: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=85' }
+  { id: 1, t: '500 Sq. Yds. Designer Bungalow', p: 'sale', ty: 'house', loc: 'KN Gohar Green City', pr: 185e6, bd: 6, bt: 6, ar: '500 Sq. Yds.', img: 'assets/images/gohar-green-city.jpg' },
+  { id: 2, t: '3-Bed Sea-View Apartment', p: 'sale', ty: 'apartment', loc: 'Gohar Complex', pr: 68e6, bd: 3, bt: 3, ar: '2,400 Sq. Ft.', img: 'assets/images/gohar-complex.jpg' },
+  { id: 3, t: '250 Sq. Yds. Modern House', p: 'sale', ty: 'house', loc: 'Gohar Green Corner', pr: 32e6, bd: 4, bt: 4, ar: '250 Sq. Yds.', img: 'assets/images/gohar-green-corner.jpg' },
+  { id: 4, t: 'Commercial Plot, Main Road', p: 'sale', ty: 'plot', loc: 'PECHS Block 6', pr: 12e7, bd: 0, bt: 0, ar: '400 Sq. Yds.', img: 'assets/images/gohar-green-city-1.png' },
+  { id: 5, t: '3-Bed Luxury Apartment', p: 'sale', ty: 'apartment', loc: 'Gulshan-e-Iqbal Block 13', pr: 165e5, bd: 3, bt: 3, ar: '1,850 Sq. Ft.', img: 'assets/images/gohar-complex-1.jpg' },
+  { id: 6, t: '400 Sq. Yds. Residential Plot', p: 'sale', ty: 'plot', loc: 'Scheme 33', pr: 24e6, bd: 0, bt: 0, ar: '400 Sq. Yds.', img: 'assets/images/gohar-green-corner-1.jpg' },
+  { id: 7, t: 'Corner House with Lawn', p: 'rent', ty: 'house', loc: 'KN Gohar Green City', pr: 5e5, bd: 5, bt: 5, ar: '500 Sq. Yds.', img: 'assets/images/gohar-green-city-2.jpg' },
+  { id: 8, t: 'Furnished 2-Bed Flat', p: 'rent', ty: 'apartment', loc: 'Gohar Complex', pr: 35e4, bd: 2, bt: 2, ar: '1,600 Sq. Ft.', img: 'assets/images/gohar-complex-2.webp' },
+  { id: 9, t: 'Ground-Floor Office Space', p: 'rent', ty: 'commercial', loc: 'Gulistan-e-Johar Block 14', pr: 2e5, bd: 0, bt: 2, ar: '2,200 Sq. Ft.', img: 'assets/images/gohar-green-corner-2.webp' }
 ];
 
 const SC = {
@@ -84,7 +84,7 @@ function updateSavedBadge() {
 /* Hero Background */
 const heroBg = $('#heroBg');
 if (heroBg) {
-  heroBg.innerHTML = '<img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600&q=90" alt="Modern luxury residence in Karachi at twilight" onerror="this.src=\'assets/images/hero.svg\'">';
+  heroBg.innerHTML = '<img src="assets/images/gohar-green-city.jpg" alt="KN Gohar Green City by Gohar Group of Companies" onerror="this.src=\'assets/images/hero.svg\'">';
 }
 
 /* Filters */
@@ -114,7 +114,11 @@ function updateRangeLabels() {
 function propImgHtml(p) {
   const fallback = `assets/images/property-${p.id}.svg`;
   const src = p.img || fallback;
-  return `<img src="${src}" alt="${p.t}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}'">`;
+  let alt = p.t;
+  if (src.includes('gohar-green-city')) alt = 'KN Gohar Green City';
+  else if (src.includes('gohar-complex')) alt = 'Gohar Complex';
+  else if (src.includes('gohar-green-corner')) alt = 'Gohar Green Corner';
+  return `<img src="${src}" alt="${alt}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}'">`;
 }
 
 function cardHtml(p, idx) {
