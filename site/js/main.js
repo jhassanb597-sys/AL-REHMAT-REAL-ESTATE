@@ -19,22 +19,21 @@ const AM = {
 };
 
 const LOCS = [
-  'DHA', 'DHA Phase 1', 'DHA Phase 2', 'DHA Phase 3', 'DHA Phase 4',
-  'DHA Phase 5', 'DHA Phase 6', 'DHA Phase 7', 'DHA Phase 8',
-  'Clifton', 'Bahria Town Karachi', 'PECHS', 'Gulshan-e-Iqbal',
-  'North Nazimabad', 'Scheme 33', 'Shah Faisal Colony', 'Gulistan-e-Johar'
+  'KN Gohar Green City', 'Gohar Complex', 'Gohar Green Corner',
+  'PECHS', 'Gulshan-e-Iqbal', 'North Nazimabad',
+  'Scheme 33', 'Shah Faisal Colony', 'Gulistan-e-Johar'
 ];
 
 /* img: optional real photo URL or local path in assets/images/. Fallback SVG renders automatically if offline. */
 const P = [
-  { id: 1, t: '500 Sq. Yds. Designer Bungalow', p: 'sale', ty: 'house', loc: 'DHA Phase 6', pr: 185e6, bd: 6, bt: 6, ar: '500 Sq. Yds.', img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85' },
-  { id: 2, t: '3-Bed Sea-View Apartment', p: 'sale', ty: 'apartment', loc: 'Clifton Block 4', pr: 68e6, bd: 3, bt: 3, ar: '2,400 Sq. Ft.', img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85' },
-  { id: 3, t: '250 Sq. Yds. Modern House', p: 'sale', ty: 'house', loc: 'Bahria Town Karachi', pr: 32e6, bd: 4, bt: 4, ar: '250 Sq. Yds.', img: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85' },
+  { id: 1, t: '500 Sq. Yds. Designer Bungalow', p: 'sale', ty: 'house', loc: 'KN Gohar Green City', pr: 185e6, bd: 6, bt: 6, ar: '500 Sq. Yds.', img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85' },
+  { id: 2, t: '3-Bed Sea-View Apartment', p: 'sale', ty: 'apartment', loc: 'Gohar Complex', pr: 68e6, bd: 3, bt: 3, ar: '2,400 Sq. Ft.', img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85' },
+  { id: 3, t: '250 Sq. Yds. Modern House', p: 'sale', ty: 'house', loc: 'Gohar Green Corner', pr: 32e6, bd: 4, bt: 4, ar: '250 Sq. Yds.', img: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85' },
   { id: 4, t: 'Commercial Plot, Main Road', p: 'sale', ty: 'plot', loc: 'PECHS Block 6', pr: 12e7, bd: 0, bt: 0, ar: '400 Sq. Yds.', img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85' },
   { id: 5, t: '3-Bed Luxury Apartment', p: 'sale', ty: 'apartment', loc: 'Gulshan-e-Iqbal Block 13', pr: 165e5, bd: 3, bt: 3, ar: '1,850 Sq. Ft.', img: 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85' },
   { id: 6, t: '400 Sq. Yds. Residential Plot', p: 'sale', ty: 'plot', loc: 'Scheme 33', pr: 24e6, bd: 0, bt: 0, ar: '400 Sq. Yds.', img: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=85' },
-  { id: 7, t: 'Corner House with Lawn', p: 'rent', ty: 'house', loc: 'DHA Phase 8', pr: 5e5, bd: 5, bt: 5, ar: '500 Sq. Yds.', img: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85' },
-  { id: 8, t: 'Furnished 2-Bed Flat', p: 'rent', ty: 'apartment', loc: 'Clifton Block 5', pr: 35e4, bd: 2, bt: 2, ar: '1,600 Sq. Ft.', img: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85' },
+  { id: 7, t: 'Corner House with Lawn', p: 'rent', ty: 'house', loc: 'KN Gohar Green City', pr: 5e5, bd: 5, bt: 5, ar: '500 Sq. Yds.', img: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85' },
+  { id: 8, t: 'Furnished 2-Bed Flat', p: 'rent', ty: 'apartment', loc: 'Gohar Complex', pr: 35e4, bd: 2, bt: 2, ar: '1,600 Sq. Ft.', img: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85' },
   { id: 9, t: 'Ground-Floor Office Space', p: 'rent', ty: 'commercial', loc: 'Gulistan-e-Johar Block 14', pr: 2e5, bd: 0, bt: 2, ar: '2,200 Sq. Ft.', img: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=85' }
 ];
 
@@ -96,7 +95,7 @@ const B = $('#pmax');
 const budgetBtn = $('#budgetBtn');
 const budgetPopover = $('#budgetPopover');
 
-L.innerHTML = '<option value="">All Karachi</option>' + LOCS.map((l, i) => `<option value="${l}">${i ? l : 'DHA (all phases)'}</option>`).join('');
+L.innerHTML = '<option value="">All Karachi</option>' + LOCS.map((l, i) => `<option value="${l}">${i ? l : 'All Projects'}</option>`).join('');
 T.innerHTML = '<option value="">All types</option>' + Object.entries(TL).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
 
 function updateRangeLabels() {
@@ -319,11 +318,11 @@ $$('[data-quick-id]').forEach(btn => {
 
 /* Interactive Map Explorer & Neighborhood Pills */
 const HOOD_DATA = [
-  { key: 'DHA', label: 'DHA Karachi', propId: 1, x: 42, y: 66, tag: '18.5 Cr' },
-  { key: 'Clifton', label: 'Clifton', propId: 2, x: 24, y: 58, tag: '6.8 Cr' },
+  { key: 'KN Gohar Green City', label: 'KN Gohar Green City', propId: 1, x: 42, y: 66, tag: '18.5 Cr' },
+  { key: 'Gohar Complex', label: 'Gohar Complex', propId: 2, x: 24, y: 58, tag: '6.8 Cr' },
   { key: 'PECHS', label: 'PECHS', propId: 4, x: 46, y: 38, tag: '12.0 Cr' },
   { key: 'Scheme 33', label: 'Scheme 33', propId: 6, x: 67, y: 28, tag: '2.4 Cr' },
-  { key: 'Bahria Town Karachi', label: 'Bahria Town', propId: 3, x: 80, y: 17, tag: '3.2 Cr' }
+  { key: 'Gohar Green Corner', label: 'Gohar Green Corner', propId: 3, x: 80, y: 17, tag: '3.2 Cr' }
 ];
 
 let activeHood = HOOD_DATA[0].key;
@@ -390,8 +389,8 @@ if ($('#mapPreview')) {
 
 /* Analytics Market Pulse Widget */
 const ZONE_METRICS = {
-  dha: {
-    title: 'DHA Phase 5–8 Price Trend',
+  'kn-gohar-green-city': {
+    title: 'KN Gohar Green City Price Trend',
     sub: '6-month verified bungalow & plot index',
     trend: '+8.4% YoY',
     kpis: [
@@ -401,11 +400,11 @@ const ZONE_METRICS = {
     ],
     points: [38, 44, 49, 55, 62, 72],
     miniTitle: 'Featured: 500 Sq. Yds. Designer Bungalow',
-    miniSub: 'DHA Phase 6 · PKR 18.50 Crore',
+    miniSub: 'KN Gohar Green City · PKR 18.50 Crore',
     propId: 1
   },
-  clifton: {
-    title: 'Clifton Block 4 & 5 Index',
+  'gohar-complex': {
+    title: 'Gohar Complex Index',
     sub: 'Sea-view apartment & rental yield pulse',
     trend: '+6.9% YoY',
     kpis: [
@@ -415,11 +414,11 @@ const ZONE_METRICS = {
     ],
     points: [32, 36, 42, 46, 54, 60],
     miniTitle: 'Featured: 3-Bed Sea-View Apartment',
-    miniSub: 'Clifton Block 4 · PKR 6.80 Crore',
+    miniSub: 'Gohar Complex · PKR 6.80 Crore',
     propId: 2
   },
-  bahria: {
-    title: 'Bahria Town Karachi Pulse',
+  'gohar-green-corner': {
+    title: 'Gohar Green Corner Pulse',
     sub: '250 Sq. Yds. modern home demand curve',
     trend: '+11.2% YoY',
     kpis: [
@@ -429,14 +428,14 @@ const ZONE_METRICS = {
     ],
     points: [24, 30, 39, 48, 59, 68],
     miniTitle: 'Featured: 250 Sq. Yds. Modern House',
-    miniSub: 'Bahria Town Karachi · PKR 3.20 Crore',
+    miniSub: 'Gohar Green Corner · PKR 3.20 Crore',
     propId: 3
   }
 };
 
-function renderAnalytics(zone = 'dha') {
+function renderAnalytics(zone = 'kn-gohar-green-city') {
   if (!$('#analyticsChart')) return;
-  const data = ZONE_METRICS[zone] || ZONE_METRICS.dha;
+  const data = ZONE_METRICS[zone] || ZONE_METRICS['kn-gohar-green-city'];
   $('#chartTitle').textContent = data.title;
   $('#chartSub').textContent = data.sub;
   $('#chartTrend').textContent = data.trend;
@@ -794,6 +793,6 @@ function initHeroParallax() {
 
 render();
 renderMapExplorer();
-renderAnalytics('dha');
+renderAnalytics('kn-gohar-green-city');
 initReveals();
 initHeroParallax();
