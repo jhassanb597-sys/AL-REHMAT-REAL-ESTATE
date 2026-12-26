@@ -8,7 +8,7 @@ const TL = {
   house: 'House / Bungalow',
   apartment: 'Luxury Apartment / Flat',
   plot: 'Residential Plot',
-  commercial: 'Commercial Plaza / Office'
+  commercial: 'Shop / Commercial'
 };
 
 const AM = {
@@ -19,22 +19,20 @@ const AM = {
 };
 
 const LOCS = [
-  'KN Gohar Green City', 'Gohar Complex', 'Gohar Green Corner',
-  'PECHS', 'Gulshan-e-Iqbal', 'North Nazimabad',
-  'Scheme 33', 'Shah Faisal Colony', 'Gulistan-e-Johar'
+  'KN Gohar Green City', 'Gohar Complex', 'Gohar Green Corner'
 ];
 
 /* img: optional real photo URL or local path in assets/images/. Fallback SVG renders automatically if offline. */
 const P = [
-  { id: 1, t: '500 Sq. Yds. Designer Bungalow', p: 'sale', ty: 'house', loc: 'KN Gohar Green City', pr: 185e6, bd: 6, bt: 6, ar: '500 Sq. Yds.', img: 'assets/images/gohar-green-city.jpg' },
-  { id: 2, t: '3-Bed Sea-View Apartment', p: 'sale', ty: 'apartment', loc: 'Gohar Complex', pr: 68e6, bd: 3, bt: 3, ar: '2,400 Sq. Ft.', img: 'assets/images/gohar-complex.jpg' },
+  { id: 1, t: '500 Sq. Yds. Designer Bungalow', p: 'sale', ty: 'house', loc: 'KN Gohar Green City', pr: 425e5, bd: 6, bt: 6, ar: '500 Sq. Yds.', img: 'assets/images/gohar-green-city.jpg' },
+  { id: 2, t: '3-Bed Sea-View Apartment', p: 'sale', ty: 'apartment', loc: 'Gohar Complex', pr: 164e5, bd: 3, bt: 3, ar: '1,251 Sq. Ft.', img: 'assets/images/gohar-complex.jpg' },
   { id: 3, t: '250 Sq. Yds. Modern House', p: 'sale', ty: 'house', loc: 'Gohar Green Corner', pr: 32e6, bd: 4, bt: 4, ar: '250 Sq. Yds.', img: 'assets/images/gohar-green-corner.jpg' },
-  { id: 4, t: 'Commercial Plot, Main Road', p: 'sale', ty: 'plot', loc: 'PECHS Block 6', pr: 12e7, bd: 0, bt: 0, ar: '400 Sq. Yds.', img: 'assets/images/gohar-green-city-1.png' },
-  { id: 5, t: '3-Bed Luxury Apartment', p: 'sale', ty: 'apartment', loc: 'Gulshan-e-Iqbal Block 13', pr: 165e5, bd: 3, bt: 3, ar: '1,850 Sq. Ft.', img: 'assets/images/gohar-complex-1.jpg' },
-  { id: 6, t: '400 Sq. Yds. Residential Plot', p: 'sale', ty: 'plot', loc: 'Scheme 33', pr: 24e6, bd: 0, bt: 0, ar: '400 Sq. Yds.', img: 'assets/images/gohar-green-corner-1.jpg' },
-  { id: 7, t: 'Corner House with Lawn', p: 'rent', ty: 'house', loc: 'KN Gohar Green City', pr: 5e5, bd: 5, bt: 5, ar: '500 Sq. Yds.', img: 'assets/images/gohar-green-city-2.jpg' },
-  { id: 8, t: 'Furnished 2-Bed Flat', p: 'rent', ty: 'apartment', loc: 'Gohar Complex', pr: 35e4, bd: 2, bt: 2, ar: '1,600 Sq. Ft.', img: 'assets/images/gohar-complex-2.webp' },
-  { id: 9, t: 'Ground-Floor Office Space', p: 'rent', ty: 'commercial', loc: 'Gulistan-e-Johar Block 14', pr: 2e5, bd: 0, bt: 2, ar: '2,200 Sq. Ft.', img: 'assets/images/gohar-green-corner-2.webp' }
+  { id: 4, t: 'Small Corner Shop', p: 'sale', ty: 'commercial', loc: 'Gohar Green Corner', pr: 62e5, bd: 0, bt: 0, ar: '~88 Sq. Ft.', img: 'assets/images/gohar-green-corner-1.jpg' },
+  { id: 5, t: '2 Bed Lounge Flat', p: 'sale', ty: 'apartment', loc: 'KN Gohar Green City', pr: 74e5, bd: 2, bt: 2, ar: '~67 Sq. Yd.', img: 'assets/images/flat image.jfif' },
+  { id: 6, t: 'Park-Facing Shop', p: 'sale', ty: 'commercial', loc: 'Gohar Green Corner', pr: 55e5, bd: 0, bt: 0, ar: '~23 Sq. Yd. (207 Sq. Ft.)', img: 'assets/images/green-corner-1-1024x880.jpg' },
+  { id: 7, t: '120 Sq. Yds. One-Unit Bungalow', p: 'sale', ty: 'house', loc: 'KN Gohar Green City', pr: 250e5, bd: 3, bt: 3, ar: '120 Sq. Yds.', img: 'assets/images/gohar-green-city-2.jpg' },
+  { id: 8, t: '2 Bed Family Flat', p: 'sale', ty: 'apartment', loc: 'Gohar Complex', pr: 90e5, bd: 2, bt: 2, ar: '~750 Sq. Ft.', img: 'assets/images/gohar-complex-2.webp' },
+  { id: 9, t: 'Leased Commercial Shop', p: 'sale', ty: 'commercial', loc: 'Gohar Green Corner', pr: 60e5, bd: 0, bt: 0, ar: '~29 Sq. Yd. (257 Sq. Ft.)', img: 'assets/images/gohar-green-corner-2.webp' }
 ];
 
 const SC = {
@@ -449,10 +447,8 @@ $$('[data-quick-id]').forEach(btn => {
 
 /* Interactive Map Explorer & Neighborhood Pills */
 const HOOD_DATA = [
-  { key: 'KN Gohar Green City', label: 'KN Gohar Green City', propId: 1, x: 42, y: 66, tag: '18.5 Cr' },
-  { key: 'Gohar Complex', label: 'Gohar Complex', propId: 2, x: 24, y: 58, tag: '6.8 Cr' },
-  { key: 'PECHS', label: 'PECHS', propId: 4, x: 46, y: 38, tag: '12.0 Cr' },
-  { key: 'Scheme 33', label: 'Scheme 33', propId: 6, x: 67, y: 28, tag: '2.4 Cr' },
+  { key: 'KN Gohar Green City', label: 'KN Gohar Green City', propId: 1, x: 42, y: 66, tag: '4.25 Cr' },
+  { key: 'Gohar Complex', label: 'Gohar Complex', propId: 2, x: 24, y: 58, tag: '1.64 Cr' },
   { key: 'Gohar Green Corner', label: 'Gohar Green Corner', propId: 3, x: 80, y: 17, tag: '3.2 Cr' }
 ];
 
@@ -531,7 +527,7 @@ const ZONE_METRICS = {
     ],
     points: [38, 44, 49, 55, 62, 72],
     miniTitle: 'Featured: 500 Sq. Yds. Designer Bungalow',
-    miniSub: 'KN Gohar Green City · PKR 18.50 Crore',
+    miniSub: 'KN Gohar Green City · PKR 4.25 Crore',
     propId: 1
   },
   'gohar-complex': {
@@ -545,7 +541,7 @@ const ZONE_METRICS = {
     ],
     points: [32, 36, 42, 46, 54, 60],
     miniTitle: 'Featured: 3-Bed Sea-View Apartment',
-    miniSub: 'Gohar Complex · PKR 6.80 Crore',
+    miniSub: 'Gohar Complex · PKR 1.64 Crore',
     propId: 2
   },
   'gohar-green-corner': {
