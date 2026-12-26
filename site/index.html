@@ -65,8 +65,10 @@
   <main id="top">
     <!-- Hero Section -->
     <section class="hero">
-      <div class="hero-aura" aria-hidden="true"></div>
-      <div class="wrap hero-inner">
+  <div class="hero-aura" aria-hidden="true"></div>
+  <div id="heroSectionBg"></div>
+  <div id="heroSectionOverlay"></div>
+  <div class="wrap hero-inner">
         <div class="hero-grid">
           <div class="hero-copy">
             <div class="hero-deco-chip chip-1" aria-hidden="true">
@@ -83,8 +85,18 @@
 
           <div class="hero-showcase hero-enter">
             <div class="hero-frame">
-              <div class="hero-bg" id="heroBg"></div>
+              <div class="hero-bg" id="heroBg" aria-live="off"></div>
               <div class="hero-frame-overlay" aria-hidden="true"></div>
+              <div class="hero-slide-caption" id="heroSlideCaption">
+                <span class="hero-slide-eyebrow" id="heroSlideEyebrow">Signature Project</span>
+                <h2 id="heroSlideTitle">Live Beyond the Ordinary</h2>
+                <p id="heroSlideText">Discover thoughtfully planned homes in KN Gohar Green City.</p>
+              </div>
+              <div class="hero-slide-pagination" id="heroSlidePagination" aria-label="Hero slideshow position">
+                <strong id="heroSlideCurrent">01</strong>
+                <span></span>
+                <small id="heroSlideTotal">04</small>
+              </div>
             </div>
 
             <div class="hero-deco-chip chip-2" aria-hidden="true">

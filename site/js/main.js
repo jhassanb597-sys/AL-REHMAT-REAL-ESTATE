@@ -81,10 +81,137 @@ function updateSavedBadge() {
   if (el) el.textContent = savedIds.size;
 }
 
-/* Hero Background */
+/* Cinematic Hero Slideshow */
 const heroBg = $('#heroBg');
 if (heroBg) {
-  heroBg.innerHTML = '<img src="assets/images/gohar-green-city.jpg" alt="KN Gohar Green City by Gohar Group of Companies" onerror="this.src=\'assets/images/hero.svg\'">';
+  const heroSlides = [
+    {
+      image: 'assets/images/gohar-green-city-1.png',
+      eyebrow: 'Signature Project',
+      title: 'Live Beyond the Ordinary',
+      text: 'Discover thoughtfully planned homes in KN Gohar Green City.'
+    },
+    {
+      image: 'assets/images/gohar-complex-1.jpg',
+      eyebrow: 'Luxury Apartments',
+      title: 'A New Standard of City Living',
+      text: 'Modern residences with elevated comfort at Gohar Complex.'
+    },
+    {
+      image: 'assets/images/gohar-green-corner-1.jpg',
+      eyebrow: 'Prime Commercial Address',
+      title: 'Where Opportunity Finds Shape',
+      text: 'A landmark location designed for business, retail and growth.'
+    },
+    {
+      image: 'assets/images/gohar-green-city-2.jpg',
+      eyebrow: 'Homes for Every Ambition',
+      title: 'Own Your Place in Karachi',
+      text: 'Verified plots, homes and apartments in the city’s most promising communities.'
+    }
+  ];
+
+  heroBg.innerHTML = heroSlides.map((slide, index) => `
+    <img
+      class="hero-slide kenburns-${(index % 4) + 1}${index === 0 ? ' active' : ''}"
+      src="${slide.image}"
+      alt="${slide.eyebrow}: ${slide.title}"
+      onerror="this.onerror=null;this.src='assets/images/hero.svg'"
+    >`).join('');
+
+  heroSlides.forEach(slide => {
+    const image = new Image();
+    image.src = slide.image;
+  });
+
+  const slideEls = [...heroBg.querySelectorAll('.hero-slide')];
+  const eyebrowEl = $('#heroSlideEyebrow');
+  const titleEl = $('#heroSlideTitle');
+  const textEl = $('#heroSlideText');
+  const currentEl = $('#heroSlideCurrent');
+  const totalEl = $('#heroSlideTotal');
+  const captionEl = $('#heroSlideCaption');
+  let heroIndex = 0;
+
+  totalEl.textContent = String(heroSlides.length).padStart(2, '0');
+
+  function showHeroSlide(nextIndex) {
+    if (nextIndex === heroIndex) return;
+
+    const previousEl = slideEls[heroIndex];
+    const nextEl = slideEls[nextIndex];
+    if (!nextEl) return;
+
+    heroIndex = nextIndex;
+    previousEl.classList.remove('active');
+    nextEl.classList.add('active');
+
+    if (captionEl) {
+      captionEl.classList.remove('caption-visible');
+      captionEl.classList.add('caption-changing');
+    }
+
+    window.setTimeout(() => {
+      const slide = heroSlides[heroIndex];
+      eyebrowEl.textContent = slide.eyebrow;
+      titleEl.textContent = slide.title;
+      textEl.textContent = slide.text;
+      currentEl.textContent = String(heroIndex + 1).padStart(2, '0');
+      if (captionEl) {
+        captionEl.classList.remove('caption-changing');
+        captionEl.classList.add('caption-visible');
+      }
+    }, 280);
+  }
+
+  if (captionEl) captionEl.classList.add('caption-visible');
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion) {
+    window.setInterval(() => {
+      if (!document.hidden) showHeroSlide((heroIndex + 1) % heroSlides.length);
+    }, 5000);
+  }
+}
+
+/* Cinematic Hero Section Background Slideshow (#heroSectionBg) */
+const heroSectionBg = $('#heroSectionBg');
+if (heroSectionBg) {
+  const sectionSlides = [
+    'assets/images/gohar-green-city-1.png',
+    'assets/images/gohar-complex-1.jpg',
+    'assets/images/gohar-green-corner-1.jpg',
+    'assets/images/gohar-green-city-2.jpg'
+  ];
+
+  heroSectionBg.innerHTML = sectionSlides.map((src, index) => `
+    <img
+      class="hero-section-slide kenburns-${(index % 4) + 1}${index === 0 ? ' active' : ''}"
+      src="${src}"
+      alt="Project background"
+      onerror="this.onerror=null;this.src='assets/images/hero.svg'"
+    >`).join('');
+
+  sectionSlides.forEach(src => {
+    const image = new Image();
+    image.src = src;
+  });
+
+  const sectionSlideEls = [...heroSectionBg.querySelectorAll('.hero-section-slide')];
+  let sectionIndex = 0;
+
+  const sectionReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!sectionReduceMotion) {
+    window.setInterval(() => {
+      if (!document.hidden) {
+        const previousEl = sectionSlideEls[sectionIndex];
+        sectionIndex = (sectionIndex + 1) % sectionSlides.length;
+        const nextEl = sectionSlideEls[sectionIndex];
+        previousEl.classList.remove('active');
+        nextEl.classList.add('active');
+      }
+    }, 5000);
+  }
 }
 
 /* Filters */
