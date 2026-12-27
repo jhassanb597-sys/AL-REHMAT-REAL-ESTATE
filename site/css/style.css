@@ -203,18 +203,22 @@ textarea {
 
 /* Header & Navigation */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 60;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(220, 231, 240, 0.85);
-  transition: box-shadow 0.25s ease;
+  background: transparent;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background 0.3s ease, backdrop-filter 0.3s ease;
 }
 
 .site-header.scrolled {
-  box-shadow: 0 8px 28px rgba(4, 21, 38, 0.07);
+  background: rgba(6, 24, 44, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 28px rgba(4, 21, 38, 0.12);
 }
 
 .nav {
@@ -285,7 +289,7 @@ textarea {
 .nav-links a {
   font-size: 14.5px;
   font-weight: 600;
-  color: var(--ink-secondary);
+  color: #ffffff;
   padding: 6px 2px;
   position: relative;
   transition: color 0.2s ease;
@@ -298,14 +302,14 @@ textarea {
   right: 0;
   bottom: 0;
   height: 2px;
-  background: var(--cyan-accent);
+  background: #E6C260;
   transform: scaleX(0);
   transform-origin: center;
   transition: transform 0.22s var(--ease-out);
 }
 
 .nav-links a:hover {
-  color: var(--cyan-btn);
+  color: #E6C260;
 }
 
 .nav-links a:hover::after {
@@ -330,7 +334,7 @@ textarea {
 }
 
 .nav-dropdown-link.is-active {
-  color: var(--cyan-btn);
+  color: #E6C260;
 }
 
 .chev-icon {
@@ -396,6 +400,7 @@ textarea {
   display: block;
   padding: 10px 12px;
   border-radius: 11px;
+  color: var(--ink-secondary);
   transition: background-color 0.18s ease, color 0.18s ease;
 }
 
@@ -479,7 +484,7 @@ textarea {
   border: 0;
   font-size: 14px;
   font-weight: 600;
-  color: var(--ink-secondary);
+  color: #ffffff;
   cursor: pointer;
   padding: 8px 10px;
   border-radius: 8px;
@@ -487,8 +492,8 @@ textarea {
 }
 
 .nav-link-btn:hover {
-  color: var(--cyan-btn);
-  background: var(--bg-soft);
+  color: #E6C260;
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .burger {
@@ -496,8 +501,8 @@ textarea {
   width: 44px;
   height: 44px;
   border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--bg-white);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
   cursor: pointer;
   flex-direction: column;
   align-items: center;
@@ -508,7 +513,7 @@ textarea {
 .burger span {
   width: 20px;
   height: 2px;
-  background: var(--ink);
+  background: #ffffff;
   border-radius: 2px;
   transition: transform 0.25s var(--ease-out), opacity 0.2s ease;
 }
@@ -527,7 +532,7 @@ textarea {
 .hero {
   position: relative;
   background: linear-gradient(180deg, #FFFFFF 0%, #F2F8FC 65%, #E8F3FA 100%);
-  padding: 46px 0 72px;
+  padding: 104px 0 72px;
   overflow-x: clip;
 }
 
@@ -1075,6 +1080,17 @@ textarea {
     transform: none !important;
   }
 
+  .hero-copy h1,
+  .hero-sub {
+    transition: none !important;
+  }
+
+  .hero-copy h1.is-type-exiting,
+  .hero-sub.is-type-exiting {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   .text-gradient::after {
     animation: none !important;
     transform: none !important;
@@ -1091,6 +1107,30 @@ textarea {
   *::after {
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Hero typewriter: prefix + description slide transitions */
+.hero-copy h1,
+.hero-sub {
+  transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+}
+
+.hero-copy h1.is-type-exiting,
+.hero-sub.is-type-exiting {
+  opacity: 0;
+  transform: translate3d(0, -14px, 0);
+  transition: opacity 0.32s ease-in, transform 0.32s ease-in;
+}
+
+.hero-copy h1.is-type-entering,
+.hero-sub.is-type-entering {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Fixed min-height keeps stats row + search bar stable while text cycles */
+.hero-copy {
+  min-height: 312px;
 }
 
 /* Search Dock */

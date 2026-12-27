@@ -41,6 +41,30 @@ const SC = {
   rent: [25e3, 5e4, 75e3, 1e5, 15e4, 2e5, 3e5, 5e5, 8e5, 1e6]
 };
 
+/* Hero typewriter slides: prefix, highlight (gold), desc */
+const HERO_SLIDES = [
+  {
+    prefix: 'Find Your Dream Home in',
+    highlight: 'Malir, Karachi',
+    desc: 'Discover verified residential apartments, family flats, bungalows, and commercial shops across KN Gohar Green City, Gohar Complex, and Gohar Green Corner.'
+  },
+  {
+    prefix: 'Modern Family Living in',
+    highlight: 'Green City',
+    desc: 'Explore spacious residential apartments, bungalows, and commercial options on Shahrah-e-Faisal, near Malir Court, Karachi.'
+  },
+  {
+    prefix: 'Ready Flats & Shops at',
+    highlight: 'Gohar Complex',
+    desc: 'Prime residential flats and commercial shops in Model Colony, Karachi—ideal for families and smart rental investors.'
+  },
+  {
+    prefix: 'Commercial Growth at',
+    highlight: 'Green Corner',
+    desc: 'Strategic commercial shops on Korangi Link Road, directly opposite KN Gohar Green City, built for high visibility and business returns.'
+  }
+];
+
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const n2 = (n, d) => +(n).toFixed(d);
@@ -160,9 +184,57 @@ if (heroBg) {
         captionEl.classList.add('caption-visible');
       }
     }, 280);
+
+    showHeroHeadline(heroIndex);
   }
 
   if (captionEl) captionEl.classList.add('caption-visible');
+
+  // Hero headline typewriter sync (shares the same slide index as the card)
+  const hMain = $('#heroMainHeadline');
+  const hPrefix = $('#heroHeadlinePrefix');
+  const hHighlight = $('#heroHeadlineHighlight');
+  const hDesc = $('#heroDescription');
+
+  function setHeroHeadlineSlide(index) {
+    const slide = HERO_SLIDES[index] || HERO_SLIDES[0];
+    if (hPrefix) hPrefix.textContent = slide.prefix;
+    if (hHighlight) hHighlight.textContent = slide.highlight;
+    if (hDesc) hDesc.textContent = slide.desc;
+  }
+
+  function typeHeroHighlight(text) {
+    if (!hHighlight) return;
+    hHighlight.textContent = '';
+    let i = 0;
+    function step() {
+      if (i < text.length) {
+        hHighlight.textContent += text[i];
+        i++;
+        window.setTimeout(step, 65 + Math.floor(Math.random() * 16));
+      }
+    }
+    step();
+  }
+
+  function showHeroHeadline(index) {
+    if (!hMain || !hPrefix || !hHighlight || !hDesc) return;
+    const slide = HERO_SLIDES[index] || HERO_SLIDES[0];
+    hMain.classList.add('is-type-exiting');
+    hDesc.classList.add('is-type-exiting');
+    window.setTimeout(() => {
+      hPrefix.textContent = slide.prefix;
+      hDesc.textContent = slide.desc;
+      hMain.classList.remove('is-type-exiting');
+      hDesc.classList.remove('is-type-exiting');
+    }, 350);
+    window.setTimeout(() => {
+      typeHeroHighlight(slide.highlight);
+    }, 350 + 450);
+  }
+
+  // Initialize to slide 0 statically (matching the card's initial state)
+  if (hMain && hPrefix && hHighlight && hDesc) setHeroHeadlineSlide(0);
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduceMotion) {
@@ -854,7 +926,7 @@ $('#nl').addEventListener('submit', e => {
 /* Header Scroll State & IntersectionObserver Reveals */
 const header = $('#siteHeader');
 window.addEventListener('scroll', () => {
-  header.classList.toggle('scrolled', window.scrollY > 12);
+  header.classList.toggle('scrolled', window.scrollY > 60);
 }, { passive: true });
 
 function initReveals() {
