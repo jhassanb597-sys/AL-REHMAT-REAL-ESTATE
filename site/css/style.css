@@ -234,6 +234,7 @@ textarea {
   align-items: center;
   gap: 11px;
   flex-shrink: 0;
+  cursor: pointer;
 }
 
 .logo-img {
