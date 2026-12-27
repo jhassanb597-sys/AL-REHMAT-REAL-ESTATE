@@ -995,3 +995,14 @@ renderMapExplorer();
 renderAnalytics('kn-gohar-green-city');
 initReveals();
 initHeroParallax();
+
+/* Page Loader: fade out once page is ready, then hand off to hero */
+const pageLoader = $('#pageLoader');
+if (pageLoader) {
+  window.addEventListener('load', () => {
+    pageLoader.classList.add('fade-out');
+    window.setTimeout(() => {
+      pageLoader.classList.add('page-loader-hidden');
+    }, 650);
+  });
+}
