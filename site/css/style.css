@@ -771,28 +771,6 @@ textarea {
   text-shadow: 0 2px 8px rgba(0,0,0,0.45);
 }
 
-.text-gradient em::after {
-  content: "";
-  display: inline-block;
-  width: 3px;
-  height: 0.85em;
-  margin-left: 4px;
-  vertical-align: -0.08em;
-  background: #E6C260;
-  animation: heroCursorBlink 0.9s steps(1) infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .text-gradient em::after {
-    animation: none;
-  }
-}
-
-@keyframes heroCursorBlink {
-  0%, 50% { opacity: 1; }
-  51%, 100% { opacity: 0; }
-}
-
 .text-gradient::after {
   content: "";
   position: absolute;
