@@ -2860,9 +2860,11 @@ textarea {
     top: 80px;
     left: 0;
     right: 0;
-    background: #FFFFFF;
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 22px 44px rgba(4, 21, 38, 0.14);
+    background: rgba(6, 24, 44, 0.97);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 22px 44px rgba(4, 21, 38, 0.35);
     flex-direction: column;
     align-items: stretch;
     gap: 6px;
@@ -2884,6 +2886,7 @@ textarea {
   .nav-links a {
     padding: 10px 4px;
     font-size: 16px;
+    color: #FFFFFF;
   }
 
   .nav-dropdown .chev-icon {
@@ -2892,6 +2895,9 @@ textarea {
 
   .nav-dropdown-toggle {
     display: inline-flex;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
   }
 
   .nav-dropdown-toggle svg {
@@ -2906,7 +2912,7 @@ textarea {
     position: static;
     box-shadow: none;
     border: 0;
-    background: var(--bg-soft);
+    background: rgba(255, 255, 255, 0.06);
     margin: 4px 0 8px;
     padding: 6px;
     display: none;
@@ -2920,6 +2926,27 @@ textarea {
     display: none;
   }
 
+  .nav-dropdown-menu a {
+    color: #FFFFFF;
+  }
+
+  .nav-dropdown-menu a:hover,
+  .nav-dropdown-menu a.is-current {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .nav-dropdown-menu .dd-title {
+    color: #FFFFFF;
+  }
+
+  .nav-dropdown-menu .dd-desc {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .nav-dropdown-menu a.is-current .dd-title {
+    color: #E6C260;
+  }
+
   .nav-dropdown.open .nav-dropdown-menu,
   .nav-dropdown:focus-within .nav-dropdown-menu {
     display: block;
@@ -2931,7 +2958,7 @@ textarea {
     gap: 10px;
     margin-top: 12px;
     padding-top: 14px;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
   }
 }
 
