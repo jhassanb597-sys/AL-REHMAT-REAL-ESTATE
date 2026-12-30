@@ -2789,7 +2789,7 @@ textarea {
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1024px) {
   .burger {
     display: inline-flex;
   }
@@ -2815,6 +2815,8 @@ textarea {
     opacity: 0;
     pointer-events: none;
     transition: transform 0.25s var(--ease-out), opacity 0.22s ease;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
   }
 
   .nav-links.open {
@@ -3009,6 +3011,24 @@ textarea {
 
   .dg .card-img-wrap {
     min-height: 220px;
+  }
+
+  .budget-popover {
+    min-width: 0;
+  }
+
+  .analytics-tabs {
+    flex-wrap: wrap;
+  }
+
+  .map-pin {
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+
+  .split-layout,
+  .cta-grid {
+    gap: 28px;
   }
 }
 
