@@ -263,12 +263,15 @@ if (heroBg) {
 /* Cinematic Hero Section Background Slideshow (#heroSectionBg) */
 const heroSectionBg = $('#heroSectionBg');
 if (heroSectionBg) {
-  const sectionSlides = [
+  const defaultSectionSlides = [
     'assets/images/gohar-green-city-1.png',
     'assets/images/gohar-complex-1.jpg',
     'assets/images/gohar-green-corner-1.jpg',
     'assets/images/gohar-green-city-2.jpg'
   ];
+  const sectionSlides = heroSectionBg.dataset.images
+    ? heroSectionBg.dataset.images.split(',').map(s => s.trim()).filter(Boolean)
+    : defaultSectionSlides;
 
   heroSectionBg.innerHTML = sectionSlides.map((src, index) => `
     <img
