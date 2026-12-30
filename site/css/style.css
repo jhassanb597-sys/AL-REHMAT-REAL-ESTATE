@@ -2207,6 +2207,62 @@ textarea {
   letter-spacing: 2px;
 }
 
+/* Testimonials Carousel Nav */
+.testimonials-carousel {
+  position: relative;
+}
+
+.testimonials-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.t-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+  color: var(--navy-950);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), color 0.2s ease, border-color 0.2s ease;
+}
+
+.t-nav-btn:hover {
+  transform: translateY(-2px);
+  color: var(--cyan-btn);
+  border-color: var(--cyan-btn);
+  box-shadow: var(--shadow-md);
+}
+
+.t-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.t-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: rgba(4, 21, 38, 0.18);
+  cursor: pointer;
+  transition: width 0.2s var(--ease-out), background-color 0.2s ease;
+}
+
+.t-dot.on {
+  width: 26px;
+  background: var(--cyan-btn);
+}
+
 /* Bottom Dark CTA Band */
 .cta-band {
   position: relative;

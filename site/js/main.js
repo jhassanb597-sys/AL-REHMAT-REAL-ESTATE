@@ -22,6 +22,22 @@ const LOCS = [
   'KN Gohar Green City', 'Gohar Complex', 'Gohar Green Corner'
 ];
 
+/* Client testimonials: all verified KN Gohar Green City reviews */
+const TESTIMONIALS = [
+  { name: 'Tariq Mahmood', initials: 'TM', meta: 'Homebuyer · 120 Sq. Yds. Single Story · KN Gohar Green City', quote: 'Al-Rehmat made buying our 120 Sq. Yds. single-story villa in KN Gohar Green City completely stress-free. Every lease and transfer document was verified upfront.' },
+  { name: 'Ayesha Siddiqui', initials: 'AS', meta: 'Overseas Buyer · 2-Bed Lounge Flat · KN Gohar Green City', quote: 'From arranging virtual walkthroughs while I was abroad to handing over our 2-bed lounge flat in KN Gohar Green City, their team handled everything transparently.' },
+  { name: 'Kamran Qureshi', initials: 'KQ', meta: 'Homebuyer · 120 Sq. Yds. Double Story · KN Gohar Green City', quote: 'We wanted a move-in ready double-story house for our joint family. Al-Rehmat showed us verified options in KN Gohar Green City and closed at fair market value.' },
+  { name: 'Farhan Ahmed', initials: 'FA', meta: 'First-time Buyer · 80 Sq. Yds. Single Story Villa · KN Gohar Green City', quote: 'As first-time buyers, their honest guidance helped us secure a brand-new 80 Sq. Yds. single-story villa behind Malir Court without any hidden charges.' },
+  { name: 'Sanaullah Khan', initials: 'SK', meta: 'Homebuyer · 120 Sq. Yds. Single Story · KN Gohar Green City', quote: 'Their team walked us through the water, gas, electricity, and gated security details in the Executive Block before we finalized our 120 Sq. Yds. bungalow.' },
+  { name: 'Nadia Raza', initials: 'NR', meta: 'Investor · 2-Bed Lounge Flat · KN Gohar Green City', quote: 'We purchased a first-floor 2-bed lounge flat for rental income. Al-Rehmat gave us realistic market benchmarks and found a reliable tenant within weeks.' },
+  { name: 'Imran Sheikh', initials: 'IS', meta: 'Homebuyer · 80 Sq. Yds. Single Story Villa · KN Gohar Green City', quote: 'The 80 Sq. Yds. single-story villa was completely constructed and ready to move in. Documentation, token, and possession were handled smoothly.' },
+  { name: 'Bilal Memon', initials: 'BM', meta: 'Homebuyer · 120 Sq. Yds. Double Story · KN Gohar Green City', quote: 'Al-Rehmat compared multiple blocks and west-open options for our 120 Sq. Yds. double-story home so we got the best street frontage for our budget.' },
+  { name: 'Hina Tariq', initials: 'HT', meta: 'Homebuyer · 2-Bed Lounge Flat · KN Gohar Green City', quote: 'Quick WhatsApp updates, clear fee breakdowns, and zero pressure. Buying our 2-bed lounge flat near Shahrah-e-Faisal felt genuinely safe.' },
+  { name: 'Zeeshan Ali', initials: 'ZA', meta: 'Relocated Buyer · 80 Sq. Yds. Single Story Villa · KN Gohar Green City', quote: 'We relocated from another area of Karachi for the peaceful, boundary-wall environment. Our 80 Sq. Yds. villa deal closed on schedule.' },
+  { name: 'Usman Ghani', initials: 'UG', meta: 'Homebuyer · 120 Sq. Yds. Double Story · KN Gohar Green City', quote: 'Solid local knowledge of KN Gohar Green City phases and real recent sale prices. Their team negotiated a clean deal on our double-story corner house.' },
+  { name: 'Rukhsana Bibi', initials: 'RB', meta: 'Homebuyer · 120 Sq. Yds. Single Story · KN Gohar Green City', quote: 'Al-Rehmat verified the society NOC and lease records in person before we paid a single rupee. Truly trustworthy advisors in Malir.' }
+];
+
 /* img: optional real photo URL or local path in assets/images/. Fallback SVG renders automatically if offline. */
 const P = [
   { id: 1, t: '500 Sq. Yds. Designer Bungalow', p: 'sale', ty: 'house', loc: 'KN Gohar Green City', pr: 425e5, bd: 6, bt: 6, ar: '500 Sq. Yds.', img: 'assets/images/gohar-green-city.jpg' },
@@ -990,9 +1006,71 @@ function initHeroParallax() {
   });
 }
 
+/* Testimonials Carousel: renders 3 cards at a time from TESTIMONIALS */
+function initTestimonials() {
+  const grid = $('#testimonialsGrid');
+  const dotsWrap = $('#testimonialsDots');
+  if (!grid) return;
+
+  const PER_VIEW = 3;
+  const totalPages = Math.ceil(TESTIMONIALS.length / PER_VIEW);
+  let pageIndex = 0;
+
+  function testimonialCardHtml(t, stagger) {
+    return `
+      <article class="testimonial-card reveal is-visible" style="--stagger-index: ${stagger}">
+        <div class="t-top">
+          <div class="t-avatar">${t.initials}</div>
+          <div>
+            <h3>${t.name}</h3>
+            <span>${t.meta}</span>
+          </div>
+        </div>
+        <p class="t-quote">&ldquo;${t.quote}&rdquo;</p>
+        <div class="t-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      </article>`;
+  }
+
+  function renderDots() {
+    if (!dotsWrap) return;
+    dotsWrap.innerHTML = Array.from({ length: totalPages }, (_, i) =>
+      `<button type="button" class="t-dot${i === pageIndex ? ' on' : ''}" data-page="${i}" aria-label="Go to testimonial page ${i + 1}"></button>`
+    ).join('');
+    dotsWrap.querySelectorAll('.t-dot').forEach(dot => {
+      dot.addEventListener('click', () => {
+        pageIndex = Number(dot.dataset.page);
+        renderPage();
+      });
+    });
+  }
+
+  function renderPage() {
+    const start = pageIndex * PER_VIEW;
+    const slice = TESTIMONIALS.slice(start, start + PER_VIEW);
+    grid.innerHTML = slice.map((t, i) => testimonialCardHtml(t, i)).join('');
+    renderDots();
+  }
+
+  const prevBtn = $('#testimonialsPrev');
+  const nextBtn = $('#testimonialsNext');
+
+  if (prevBtn) prevBtn.addEventListener('click', () => {
+    pageIndex = (pageIndex - 1 + totalPages) % totalPages;
+    renderPage();
+  });
+
+  if (nextBtn) nextBtn.addEventListener('click', () => {
+    pageIndex = (pageIndex + 1) % totalPages;
+    renderPage();
+  });
+
+  renderPage();
+}
+
 render();
 renderMapExplorer();
 renderAnalytics('kn-gohar-green-city');
+initTestimonials();
 initReveals();
 initHeroParallax();
 
