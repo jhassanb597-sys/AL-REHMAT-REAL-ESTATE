@@ -829,20 +829,19 @@ function details(id) {
   }
 }
 
-function listForm(mode) {
-  const v = mode === 'val';
+function listForm() {
   show(`
     <form class="fm" id="lf">
-      <h3>${v ? 'Free Property Valuation' : 'List Your Property'}</h3>
-      <p>${v ? 'Tell us about your property and we will send a market valuation.' : 'Share your property details. An agent will call you within one working day.'}</p>
+      <h3>Free Property Valuation</h3>
+      <p>Tell us about your property and we will send a market valuation.</p>
       <div><label for="o1">Full name</label><input id="o1" required></div>
       <div><label for="o2">Mobile / WhatsApp</label><input id="o2" type="tel" required pattern="[0-9+\\s-]{10,16}" placeholder="03XX XXXXXXX"></div>
       <div><label for="o3">I want to</label><select id="o3"><option>Sell</option><option>Rent out</option></select></div>
       <div><label for="o4">Property type</label><select id="o4">${Object.values(TL).map(t => `<option>${t}</option>`).join('')}</select></div>
       <div><label for="o5">Location</label><select id="o5">${LOCS.slice(1).map(l => `<option>${l}</option>`).join('')}</select></div>
       <div><label for="o6">Area (Sq. Yds. / Sq. Ft.)</label><input id="o6" required placeholder="e.g. 500 Sq. Yds."></div>
-      <div class="w"><label for="o7">${v ? 'Anything we should know?' : 'Expected price (PKR) and notes'}</label><textarea id="o7" rows="3"></textarea></div>
-      <button type="submit" class="btn btn-primary w">${v ? 'Request Valuation' : 'Submit Property'}</button>
+      <div class="w"><label for="o7">Anything we should know?</label><textarea id="o7" rows="3"></textarea></div>
+      <button type="submit" class="btn btn-primary w">Request Valuation</button>
     </form>
   `);
 
@@ -850,12 +849,12 @@ function listForm(mode) {
     e.preventDefault();
     const g = i => $('#o' + i).value;
     const n = g(1);
-    const m = `${v ? 'Valuation request' : 'New listing'}: ${n}, ${g(2)}. ${g(3)} ${g(4)} in ${g(5)}, ${g(6)}. ${g(7)}`;
+    const m = `Valuation request: ${n}, ${g(2)}. ${g(3)} ${g(4)} in ${g(5)}, ${g(6)}. ${g(7)}`;
     show(`
       <div class="ok">
         <div class="ok-tick">&#10003;</div>
         <h3>Thank you, ${n.split(' ')[0]}</h3>
-        <p>We received your ${v ? 'valuation request' : 'property details'}. Want a faster reply? Send it straight to our agent on WhatsApp.</p>
+        <p>We received your valuation request. Want a faster reply? Send it straight to our agent on WhatsApp.</p>
         <div class="acts" style="justify-content:center">
           <a class="btn btn-primary" target="_blank" rel="noopener" href="${waLink(m, WA)}">WhatsApp: 0312 8691830</a>
           <a class="btn btn-navy" target="_blank" rel="noopener" href="${waLink(m, WA2)}">WhatsApp: 0331 2259007</a>
@@ -871,7 +870,7 @@ $$('[data-list]').forEach(b => {
   b.addEventListener('click', e => {
     e.preventDefault();
     closeMenu();
-    listForm(b.dataset.list);
+    listForm();
   });
 });
 
