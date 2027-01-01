@@ -904,7 +904,7 @@ $$('#menu a:not([data-list])').forEach(a => a.addEventListener('click', closeMen
 
 const hi = waLink('Assalam o Alaikum, I would like to enquire about properties in Karachi.', WA);
 const hi2 = waLink('Assalam o Alaikum, I would like to enquire about properties in Karachi.', WA2);
-['#waTop', '#waF', '#waCta', '#waFab1'].forEach(sel => {
+['#waF', '#waCta', '#waFab1'].forEach(sel => {
   const el = $(sel);
   if (el) el.href = hi;
 });
