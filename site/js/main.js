@@ -624,7 +624,7 @@ const ZONE_METRICS = {
   },
   'gohar-complex': {
     title: 'Gohar Complex Index',
-    sub: 'Sea-view apartment & rental yield pulse',
+    sub: '3-Bed DD apartment & rental yield pulse',
     trend: '+6.9% YoY',
     kpis: [
       { label: 'Active Listings', value: '2 Verified' },
