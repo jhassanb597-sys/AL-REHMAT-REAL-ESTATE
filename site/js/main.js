@@ -345,7 +345,7 @@ function cardHtml(p, idx) {
   const pinIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
 
   return `
-    <article class="card reveal is-visible" style="--stagger-index: ${idx % 6}">
+    <article class="card prop-reveal" style="--stagger-index: ${idx % 6}">
       <div class="card-img-wrap">
         ${propImgHtml(p)}
         <span class="badge ${p.p}">${p.p === 'sale' ? 'For Sale' : 'For Rent'}</span>
@@ -373,6 +373,37 @@ function cardHtml(p, idx) {
         </div>
       </div>
     </article>`;
+}
+
+function initPropertyReveals() {
+  const cards = $$('#grid .prop-reveal');
+  if (!cards.length) return;
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Fallback: no IntersectionObserver or reduced motion -> show immediately (never stuck invisible)
+  if (reduced || !('IntersectionObserver' in window)) {
+    cards.forEach(c => c.classList.add('is-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  // Reveal any card already in viewport immediately; observe the rest
+  cards.forEach(card => {
+    const rect = card.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      card.classList.add('is-visible');
+    } else {
+      observer.observe(card);
+    }
+  });
 }
 
 function render() {
@@ -404,6 +435,9 @@ function render() {
         <p>${onlySaved ? 'Tap the heart icon on any property card to save it to your shortlist.' : 'Try widening your PKR price range or resetting the neighborhood filter.'}</p>
         <button type="button" class="btn btn-cyan-light" id="rst">${onlySaved ? 'Browse All Properties' : 'Reset Filters'}</button>
       </div>`;
+
+  // Reset/replay scroll-reveal cleanly on every filter render
+  initPropertyReveals();
 }
 
 function setPur(p, keepFilters = true) {
