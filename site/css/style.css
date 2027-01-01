@@ -1561,6 +1561,7 @@ textarea {
     transform: translateY(-4px);
     box-shadow: 0 24px 48px rgba(2, 12, 24, 0.36);
     border-color: rgba(0, 168, 198, 0.45);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
   }
 
   .card:hover .card-img-wrap img {

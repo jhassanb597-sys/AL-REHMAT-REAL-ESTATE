@@ -375,18 +375,34 @@ function cardHtml(p, idx) {
     </article>`;
 }
 
+let propertyObserver = null;
+let propertyScrollFrame = 0;
+
+function revealPropertyCards() {
+  $$('#grid .prop-reveal').forEach(card => {
+    if (card.classList.contains('is-visible')) return;
+    const rect = card.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      card.classList.add('is-visible');
+    }
+  });
+}
+
 function initPropertyReveals() {
   const cards = $$('#grid .prop-reveal');
   if (!cards.length) return;
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Fallback: no IntersectionObserver or reduced motion -> show immediately (never stuck invisible)
+
+  // Fallback / reduced motion: reveal immediately (never stuck invisible)
   if (reduced || !('IntersectionObserver' in window)) {
     cards.forEach(c => c.classList.add('is-visible'));
     return;
   }
 
-  const observer = new IntersectionObserver((entries, obs) => {
+  // Single reusable observer; disconnect stale observers on re-render
+  if (propertyObserver) propertyObserver.disconnect();
+  propertyObserver = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('is-visible');
@@ -401,9 +417,29 @@ function initPropertyReveals() {
     if (rect.top < window.innerHeight && rect.bottom > 0) {
       card.classList.add('is-visible');
     } else {
-      observer.observe(card);
+      propertyObserver.observe(card);
     }
   });
+
+  // Scroll/resize fallback so the reveal fires reliably on mobile scroll too
+  if (!propertyScrollFrame) {
+    propertyScrollFrame = requestAnimationFrame(function tick() {
+      propertyScrollFrame = 0;
+      revealPropertyCards();
+    });
+  }
+  window.addEventListener('scroll', () => {
+    if (!propertyScrollFrame) propertyScrollFrame = requestAnimationFrame(() => {
+      propertyScrollFrame = 0;
+      revealPropertyCards();
+    });
+  }, { passive: true });
+  window.addEventListener('resize', () => {
+    if (!propertyScrollFrame) propertyScrollFrame = requestAnimationFrame(() => {
+      propertyScrollFrame = 0;
+      revealPropertyCards();
+    });
+  }, { passive: true });
 }
 
 function render() {
