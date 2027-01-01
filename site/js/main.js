@@ -48,8 +48,7 @@ const P = [
   { id: 6, t: 'Park-Facing Shop', p: 'sale', ty: 'commercial', loc: 'KN Gohar Green City', pr: 55e5, bd: 0, bt: 0, ar: '~204 Sq. Ft.', img: 'assets/images/green-corner-1-1024x880.jpg' },
   { id: 7, t: '120 Sq. Yds. Single Story / One-Unit Bungalow', p: 'sale', ty: 'house', loc: 'KN Gohar Green City', pr: 250e5, bd: 3, bt: 3, ar: '120 Sq. Yds.', img: 'assets/images/gohar-green-city-2.jpg' },
   { id: 8, t: '2 Bed Family Flat', p: 'sale', ty: 'apartment', loc: 'Gohar Complex', pr: 90e5, bd: 2, bt: 2, ar: '~750 Sq. Ft.', img: 'assets/images/gohar-complex-2.webp' },
-  { id: 9, t: 'Leased Commercial Shop', p: 'sale', ty: 'commercial', loc: 'Gohar Green Corner', pr: 60e5, bd: 0, bt: 0, ar: '~29 Sq. Yd. (257 Sq. Ft.)', img: 'assets/images/gohar-green-corner-2.webp' },
-  { id: 10, t: '80 Sq. Yds. Single Story Villa', p: 'sale', ty: 'house', loc: 'KN Gohar Green City', pr: 145e5, bd: 2, bt: 1, ar: '80 Sq. Yds.', img: 'assets/images/gohar-green-city-1.png' }
+  { id: 9, t: 'Leased Commercial Shop', p: 'sale', ty: 'commercial', loc: 'Gohar Green Corner', pr: 60e5, bd: 0, bt: 0, ar: '~29 Sq. Yd. (257 Sq. Ft.)', img: 'assets/images/gohar-green-corner-2.webp' }
 ];
 
 const SC = {
@@ -368,7 +367,6 @@ function cardHtml(p, idx) {
           <span class="meta-item">${areaIcon} ${p.ar}</span>
           ${p.bd ? '' : `<span class="meta-item">${TL[p.ty]}</span>`}
         </div>
-        ${p.desc ? `<p class="card-desc">${p.desc}</p>` : ''}
         <div class="card-foot">
           <span class="loc">${pinIcon} ${p.loc}, Karachi</span>
           <button type="button" class="card-link-cta" data-id="${p.id}">Details</button>
@@ -540,9 +538,9 @@ $$('[data-quick-id]').forEach(btn => {
 
 /* Interactive Map Explorer & Neighborhood Pills */
 const HOOD_DATA = [
-  { key: 'KN Gohar Green City', label: 'KN Gohar Green City', propId: 1, x: 42, y: 66, tag: '1.40 Cr' },
-  { key: 'Gohar Complex', label: 'Gohar Complex', propId: 2, x: 24, y: 58, tag: '1.69 Cr' },
-  { key: 'Gohar Green Corner', label: 'Gohar Green Corner', propId: 3, x: 80, y: 17, tag: '3.2 Cr' }
+  { key: 'KN Gohar Green City', label: 'KN Gohar Green City', propId: 1, x: 46, y: 70, tag: '1.40 Cr' },
+  { key: 'Gohar Complex', label: 'Gohar Complex', propId: 2, x: 16, y: 42, tag: '1.69 Cr' },
+  { key: 'Gohar Green Corner', label: 'Gohar Green Corner', propId: 3, x: 82, y: 14, tag: '3.2 Cr' }
 ];
 
 let activeHood = HOOD_DATA[0].key;
@@ -800,6 +798,8 @@ function details(id) {
           <div><b>Purpose</b>${p.p === 'sale' ? 'For Sale' : 'For Rent'}</div>
           <div><b>Reference</b>AR-${1000 + p.id}</div>
         </div>
+        ${p.desc ? `<b style="display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-muted);margin:14px 0 6px">Features & Description</b>
+        <p style="font-size:14px;line-height:1.6;color:var(--ink-secondary);margin:0 0 8px">${p.desc}</p>` : ''}
         <b style="font-size:12.5px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-muted)">Amenities</b>
         <div class="chips">${AM[p.ty].map(a => `<span>${a}</span>`).join('')}</div>
       </div>
