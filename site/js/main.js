@@ -44,7 +44,7 @@ const P = [
   { id: 2, t: '3-Bed DD Apartment, 1,251–1,350 Sq. Ft.', p: 'sale', ty: 'apartment', loc: 'Gohar Complex', pr: 169e5, bd: 3, bt: 3, ar: '1,251 Sq. Ft.', img: 'assets/images/gohar-complex.jpg' },
   { id: 3, t: '250 Sq. Yds. Modern House', p: 'sale', ty: 'house', loc: 'Gohar Green Corner', pr: 32e6, bd: 4, bt: 4, ar: '250 Sq. Yds.', img: 'assets/images/gohar-green-corner.jpg' },
   { id: 4, t: 'Small Corner Shop', p: 'sale', ty: 'commercial', loc: 'Gohar Green Corner', pr: 62e5, bd: 0, bt: 0, ar: '~88 Sq. Ft.', img: 'assets/images/gohar-green-corner-1.jpg' },
-  { id: 5, t: '2 Bed Lounge Flat', p: 'sale', ty: 'apartment', loc: 'KN Gohar Green City', pr: 74e5, bd: 2, bt: 2, ar: '~67 Sq. Yd.', img: 'assets/images/flat image.jfif' },
+  { id: 5, t: '2 Bed Lounge Flat', p: 'sale', ty: 'apartment', loc: 'KN Gohar Green City', pr: 74e5, bd: 2, bt: 2, ar: '~67 Sq. Yd.', img: 'assets/images/flat-kngohargreencity.jfif' },
   { id: 6, t: 'Park-Facing Shop', p: 'sale', ty: 'commercial', loc: 'KN Gohar Green City', pr: 55e5, bd: 0, bt: 0, ar: '~204 Sq. Ft.', img: 'assets/images/green-corner-1-1024x880.jpg' },
   { id: 7, t: '120 Sq. Yds. Single Story / One-Unit Bungalow', p: 'sale', ty: 'house', loc: 'KN Gohar Green City', pr: 250e5, bd: 3, bt: 3, ar: '120 Sq. Yds.', img: 'assets/images/gohar-green-city-2.jpg' },
   { id: 8, t: '2 Bed Family Flat', p: 'sale', ty: 'apartment', loc: 'Gohar Complex', pr: 90e5, bd: 2, bt: 2, ar: '~750 Sq. Ft.', img: 'assets/images/gohar-complex-2.webp' },
