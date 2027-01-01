@@ -1080,12 +1080,14 @@ initReveals();
 initHeroParallax();
 
 /* Page Loader: fade out once page is ready, then hand off to hero */
-const pageLoader = $('#pageLoader');
+const pageLoader = $('#site-preloader');
 if (pageLoader) {
-  window.addEventListener('load', () => {
+  const hideLoader = () => {
     pageLoader.classList.add('fade-out');
     window.setTimeout(() => {
-      pageLoader.classList.add('page-loader-hidden');
-    }, 650);
-  });
+      pageLoader.classList.add('site-preloader-hidden');
+    }, 500);
+  };
+  window.addEventListener('load', hideLoader);
+  window.setTimeout(hideLoader, 2500);
 }
