@@ -836,33 +836,83 @@ function listForm() {
       <p>Tell us about your property and we will send a market valuation.</p>
       <div><label for="o1">Full name</label><input id="o1" required></div>
       <div><label for="o2">Mobile / WhatsApp</label><input id="o2" type="tel" required pattern="[0-9+\\s-]{10,16}" placeholder="03XX XXXXXXX"></div>
+      <div><label for="o8">Email (optional)</label><input id="o8" type="email" placeholder="you@example.com"></div>
       <div><label for="o3">I want to</label><select id="o3"><option>Sell</option><option>Rent out</option></select></div>
       <div><label for="o4">Property type</label><select id="o4">${Object.values(TL).map(t => `<option>${t}</option>`).join('')}</select></div>
-      <div><label for="o5">Location</label><select id="o5">${LOCS.slice(1).map(l => `<option>${l}</option>`).join('')}</select></div>
-      <div><label for="o6">Area (Sq. Yds. / Sq. Ft.)</label><input id="o6" required placeholder="e.g. 500 Sq. Yds."></div>
-      <div class="w"><label for="o7">Anything we should know?</label><textarea id="o7" rows="3"></textarea></div>
+      <div><label for="o5">Location / Project</label><select id="o5">${LOCS.slice(1).map(l => `<option>${l}</option>`).join('')}</select></div>
+      <div><label for="o6">Size / Area (Sq. Yds. / Sq. Ft.)</label><input id="o6" required placeholder="e.g. 500 Sq. Yds."></div>
+      <div class="w"><label for="o7">Demand / Budget & Notes</label><textarea id="o7" rows="3"></textarea></div>
       <button type="submit" class="btn btn-primary w">Request Valuation</button>
     </form>
   `);
 
   $('#lf').addEventListener('submit', e => {
     e.preventDefault();
-    const g = i => $('#o' + i).value;
-    const n = g(1);
-    const m = `Valuation request: ${n}, ${g(2)}. ${g(3)} ${g(4)} in ${g(5)}, ${g(6)}. ${g(7)}`;
+    const g = id => {
+      const el = document.getElementById(id);
+      return el ? el.value.trim() : '';
+    };
+
+    const name = g('o1');
+    const phone = g('o2');
+    const email = g('o8');
+    const purpose = g('o3');
+    const type = g('o4');
+    const location = g('o5');
+    const size = g('o6');
+    const notes = g('o7');
+
+    const lines = [
+      'Assalam-o-Alaikum Al-Rehmat Real Estate,',
+      'I would like to request a Free Property Valuation:',
+      ''
+    ];
+    if (name) lines.push(`• Name: ${name}`);
+    if (phone) lines.push(`• Phone: ${phone}`);
+    if (email) lines.push(`• Email: ${email}`);
+    if (purpose) lines.push(`• I want to: ${purpose}`);
+    if (type) lines.push(`• Property Type: ${type}`);
+    if (location) lines.push(`• Location / Project: ${location}`);
+    if (size) lines.push(`• Size / Area: ${size}`);
+    if (notes) lines.push(`• Notes: ${notes}`);
+
+    const message = lines.join('\n');
+    const waUrl = 'https://wa.me/923128691830?text=' + encodeURIComponent(message);
+
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+
     show(`
       <div class="ok">
         <div class="ok-tick">&#10003;</div>
-        <h3>Thank you, ${n.split(' ')[0]}</h3>
-        <p>We received your valuation request. Want a faster reply? Send it straight to our agent on WhatsApp.</p>
+        <h3>WhatsApp is opening with your details</h3>
+        <p>We're sending your valuation request to 0312 8691830. If it didn't open (popup blocker or mobile browser), tap the button below.</p>
         <div class="acts" style="justify-content:center">
-          <a class="btn btn-primary" target="_blank" rel="noopener" href="${waLink(m, WA)}">WhatsApp: 0312 8691830</a>
-          <a class="btn btn-navy" target="_blank" rel="noopener" href="${waLink(m, WA2)}">WhatsApp: 0331 2259007</a>
-          <button type="button" class="btn btn-line" id="okClose">Close</button>
+          <a class="btn btn-primary" id="waAgain" href="${waUrl}" target="_blank" rel="noopener noreferrer">Open WhatsApp Again</a>
+          <button type="button" class="btn btn-line" id="waCopy">Copy Message</button>
+          <button type="button" class="btn btn-line" id="waReset">Reset &amp; Start Over</button>
         </div>
       </div>
     `);
-    $('#okClose').addEventListener('click', hide);
+
+    const waAgain = $('#waAgain');
+    if (waAgain) waAgain.addEventListener('click', () => {
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    const waCopy = $('#waCopy');
+    if (waCopy) waCopy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(message);
+        waCopy.textContent = 'Copied!';
+      } catch {
+        window.prompt('Copy your message:', message);
+      }
+    });
+
+    const waReset = $('#waReset');
+    if (waReset) waReset.addEventListener('click', () => {
+      listForm();
+    });
   });
 }
 
