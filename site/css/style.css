@@ -2734,8 +2734,8 @@ textarea {
   align-items: center;
   gap: 6px;
   overflow-x: auto;
-  padding-top: 10px;
-  padding-bottom: 10px;
+  padding-top: 8px;
+  padding-bottom: 8px;
 }
 
 .jump-link {
@@ -2765,7 +2765,7 @@ textarea {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  margin: 26px 0 8px;
+  margin: 12px 0 4px;
 }
 
 .chip {
