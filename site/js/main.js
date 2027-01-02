@@ -311,8 +311,13 @@ const B = $('#pmax');
 const budgetBtn = $('#budgetBtn');
 const budgetPopover = $('#budgetPopover');
 
-L.innerHTML = '<option value="">All Karachi</option>' + LOCS.map((l, i) => `<option value="${l}">${i ? l : 'All Projects'}</option>`).join('');
-T.innerHTML = '<option value="">All types</option>' + Object.entries(TL).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+L.innerHTML = '<option value="">All Karachi</option>' + LOCS.map(l => `<option value="${l}">${l}</option>`).join('');
+T.innerHTML = '<option value="">All types</option>' +
+  '<option value="house">House / Bungalow</option>' +
+  '<option value="villa">Villa</option>' +
+  '<option value="apartment">Flat / Apartment</option>' +
+  '<option value="commercial">Shop / Commercial</option>' +
+  '<option value="plot">Plot / Land</option>';
 
 function updateRangeLabels() {
   const s = SC[pur];
@@ -442,6 +447,29 @@ function initPropertyReveals() {
   }, { passive: true });
 }
 
+function locMatches(p, value) {
+  if (!value) return true;
+  return p.loc.toLowerCase().includes(value.toLowerCase());
+}
+
+function typeMatches(p, value) {
+  if (!value) return true;
+  if (p.ty === value) {
+    // exclude villa from the generic house bucket so Villa filters separately
+    if (value === 'house' && /villa/.test((p.t + ' ' + p.ar).toLowerCase())) return false;
+    return true;
+  }
+  const hay = (p.t + ' ' + p.ar + ' ' + (TL[p.ty] || '')).toLowerCase();
+  switch (value) {
+    case 'house': return /bungalow|house/.test(hay) && !/villa/.test(hay);
+    case 'villa': return /villa/.test(hay);
+    case 'apartment': return /flat|apartment/.test(hay);
+    case 'commercial': return /shop|commercial/.test(hay);
+    case 'plot': return /plot|land/.test(hay);
+    default: return false;
+  }
+}
+
 function render() {
   const s = SC[pur];
   const lo = s[+A.value];
@@ -449,8 +477,8 @@ function render() {
   const list = P.filter(p => {
     if (onlySaved && !savedIds.has(p.id)) return false;
     if (pur !== 'all' && p.p !== pur) return false;
-    if (L.value && !p.loc.startsWith(L.value)) return false;
-    if (T.value && p.ty !== T.value) return false;
+    if (!locMatches(p, L.value)) return false;
+    if (!typeMatches(p, T.value)) return false;
     return p.pr >= lo && p.pr <= hi;
   });
 
@@ -667,8 +695,8 @@ if ($('#mapPreview')) {
     if (f) {
       L.value = f.dataset.mapFilter;
       T.value = '';
-      const hasSale = P.some(p => p.p === 'sale' && p.loc.startsWith(L.value));
-      const hasRent = P.some(p => p.p === 'rent' && p.loc.startsWith(L.value));
+      const hasSale = P.some(p => p.p === 'sale' && locMatches(p, L.value));
+      const hasRent = P.some(p => p.p === 'rent' && locMatches(p, L.value));
       setPur(hasSale ? 'sale' : hasRent ? 'rent' : 'all');
       $('#listings').scrollIntoView({ behavior: 'smooth' });
     }
