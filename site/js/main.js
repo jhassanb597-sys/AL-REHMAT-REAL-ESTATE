@@ -48,7 +48,17 @@ const P = [
   { id: 6, t: 'Park-Facing Shop', p: 'sale', ty: 'commercial', loc: 'KN Gohar Green City', pr: 55e5, bd: 0, bt: 0, ar: '~204 Sq. Ft.', img: 'assets/images/green-corner-1-1024x880.jpg' },
   { id: 7, t: '120 Sq. Yds. Single Story / One-Unit Bungalow', p: 'sale', ty: 'house', loc: 'KN Gohar Green City', pr: 250e5, bd: 3, bt: 3, ar: '120 Sq. Yds.', img: 'assets/images/gohar-green-city-2.jpg' },
   { id: 8, t: '2 Bed Family Flat', p: 'sale', ty: 'apartment', loc: 'Gohar Complex', pr: 90e5, bd: 2, bt: 2, ar: '~750 Sq. Ft.', img: 'assets/images/gohar-complex-2.webp' },
-  { id: 9, t: 'Leased Commercial Shop', p: 'sale', ty: 'commercial', loc: 'Gohar Green Corner', pr: 60e5, bd: 0, bt: 0, ar: '~29 Sq. Yd. (257 Sq. Ft.)', img: 'assets/images/gohar-green-corner-2.webp' }
+  { id: 9, t: 'Leased Commercial Shop', p: 'sale', ty: 'commercial', loc: 'Gohar Green Corner', pr: 60e5, bd: 0, bt: 0, ar: '~29 Sq. Yd. (257 Sq. Ft.)', img: 'assets/images/gohar-green-corner-2.webp' },
+
+  /* Rental directory (Jan 2027 market rents) */
+  { id: 11, t: '1-Bed Lounge Flat', p: 'rent', ty: 'apartment', loc: 'KN Gohar Green City', pr: 22000, prMax: 25000, bd: 1, bt: 1, ar: '~393 Sq. Ft. / 44 Sq. Yd.', img: 'assets/images/flat-kngohargreencity.jfif', desc: 'Move-in ready 1-Bed lounge flat in KN Gohar Green City.' },
+  { id: 12, t: '2-Bed Lounge Flat', p: 'rent', ty: 'apartment', loc: 'KN Gohar Green City', pr: 26000, prMax: 28000, bd: 2, bt: 2, ar: '~67 Sq. Yd.', img: 'assets/images/flat-kngohargreencity.jfif', desc: 'Comfortable 2-Bed lounge flat in KN Gohar Green City.' },
+  { id: 13, t: '3-Bed Lounge Flat', p: 'rent', ty: 'apartment', loc: 'KN Gohar Green City', pr: 38000, bd: 3, bt: 2, ar: '~96 Sq. Yd.', img: 'assets/images/flat-kngohargreencity.jfif', desc: 'Spacious 3-Bed lounge flat in KN Gohar Green City.' },
+  { id: 14, t: '80 Sq. Yds. House (2-Bed)', p: 'rent', ty: 'house', loc: 'KN Gohar Green City', pr: 25000, prMax: 37000, bd: 2, bt: 2, ar: '80 Sq. Yds.', img: 'assets/images/80sq.webp', desc: '2-Bed house, 80 Sq. Yds., in KN Gohar Green City.' },
+  { id: 15, t: '120 Sq. Yds. House (2–3 Bed)', p: 'rent', ty: 'house', loc: 'KN Gohar Green City', pr: 35000, prMax: 75000, bd: 3, bt: 3, ar: '120 Sq. Yds.', img: 'assets/images/gohar-green-city-2.jpg', desc: '2–3 Bed house, 120 Sq. Yds., in KN Gohar Green City.' },
+  { id: 16, t: '2-Bed Lounge Flat', p: 'rent', ty: 'apartment', loc: 'Gohar Complex', pr: 45000, bd: 2, bt: 2, ar: '~600 Sq. Ft.', img: 'assets/images/gohar-complex-2.webp', desc: '2-Bed lounge flat in Gohar Complex (Model Colony / Liaquat Ave).' },
+  { id: 17, t: '3-Bed DD Apartment', p: 'rent', ty: 'apartment', loc: 'Gohar Complex', pr: 75000, bd: 3, bt: 3, ar: '1,251–1,350 Sq. Ft.', img: 'assets/images/gohar-complex.jpg', desc: '3-Bed DD apartment in Gohar Complex (Liaquat Ave / Model Colony).' },
+  { id: 18, t: 'Commercial Shops (For Rent)', p: 'rent', ty: 'commercial', loc: 'Gohar Green Corner', pr: 0, contact: true, bd: 0, bt: 0, ar: 'Gohar Green Corner / KN Gohar Green City', img: 'assets/images/gohar-green-corner-1.jpg', desc: 'Commercial shops available in Gohar Green Corner / KN Gohar Green City. Contact for latest rent.' }
 ];
 
 const SC = {
@@ -342,6 +352,14 @@ function propImgHtml(p) {
   return `<img src="${src}" alt="${alt}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}'">`;
 }
 
+function priceHtml(p) {
+  if (p.contact) return 'Contact for Latest Rent';
+  if (p.p === 'rent') {
+    return p.prMax ? `${fmt(p.pr)} – ${fmt(p.prMax)} <small>/ month</small>` : `${fmt(p.pr)} <small>/ month</small>`;
+  }
+  return fmt(p.pr);
+}
+
 function cardHtml(p, idx) {
   const isSaved = savedIds.has(p.id);
   const bedIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 18v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5"/><path d="M4 11V7a2 2 0 0 1 2-2h5v6"/><path d="M13 5h5a2 2 0 0 1 2 2v4"/><path d="M2 18h20"/></svg>';
@@ -360,7 +378,7 @@ function cardHtml(p, idx) {
       </div>
       <div class="cb">
         <div class="price-row">
-          <div class="price">${fmt(p.pr)}${p.p === 'rent' ? ' <small>/ month</small>' : ''}</div>
+          <div class="price">${priceHtml(p)}</div>
           <button type="button" class="card-circle-btn" data-id="${p.id}" aria-label="View details for ${p.t}">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
@@ -861,7 +879,9 @@ document.addEventListener('keydown', e => {
 function details(id) {
   const p = P.find(x => x.id === id);
   if (!p) return;
-  const msg = `Assalam o Alaikum, I am interested in "${p.t}" in ${p.loc} (Ref AR-${1000 + p.id}).`;
+  const msg = p.p === 'rent'
+    ? `Assalam-o-Alaikum Al-Rehmat Real Estate, I would like to know about current floor availability and rent terms for "${p.t}" in ${p.loc}.`
+    : `Assalam o Alaikum, I am interested in "${p.t}" in ${p.loc} (Ref AR-${1000 + p.id}).`;
   const emi = p.p === 'sale'
     ? `<div class="emi">
         <h4>Installment Calculator</h4>
@@ -875,7 +895,7 @@ function details(id) {
       </div>`
     : `<div class="emi">
         <h4>Rental Terms</h4>
-        <div class="out">Advance + security: <strong>${fmt(p.pr * 3)}</strong>Equal to 1 month advance and 2 months security. Negotiable.</div>
+        <div class="out">${p.contact ? 'Contact for latest rent and lease terms.' : `Advance + security: <strong>${fmt(p.pr * 3)}</strong> Equal to 1 month advance and 2 months security. Negotiable.`}</div>
       </div>`;
 
   show(`
@@ -887,7 +907,7 @@ function details(id) {
       <div>
         <h3 style="font-size:24px;line-height:1.2;margin-bottom:6px">${p.t}</h3>
         <div class="loc">${p.loc}, Karachi</div>
-        <div class="price" style="margin-top:8px">${fmt(p.pr)}${p.p === 'rent' ? ' <small>/ month</small>' : ''}</div>
+        <div class="price" style="margin-top:8px">${priceHtml(p)}</div>
         <div class="specs">
           <div><b>Type</b>${TL[p.ty]}</div>
           <div><b>Area</b>${p.ar}</div>
