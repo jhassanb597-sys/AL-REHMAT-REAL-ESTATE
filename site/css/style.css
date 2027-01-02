@@ -2718,6 +2718,184 @@ textarea {
   }
 }
 
+/* Inventory Guide: sticky jump nav, filter chips, media strip, badges */
+.jump-nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(6, 24, 44, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.jump-nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.jump-link {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.jump-link:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.jump-link.active {
+  color: #06182C;
+  background: #E5C158;
+}
+
+.inv-filterbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 26px 0 8px;
+}
+
+.chip {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.chip:hover {
+  border-color: rgba(0, 168, 198, 0.5);
+  transform: translateY(-1px);
+}
+
+.chip.is-on {
+  background: var(--navy-950);
+  border-color: var(--navy-950);
+  color: #FFFFFF;
+}
+
+.chip-wa {
+  margin-left: auto;
+  background: #25D366;
+  border-color: #25D366;
+  color: #FFFFFF;
+}
+
+.chip-wa:hover {
+  background: #1EB85C;
+  border-color: #1EB85C;
+}
+
+.inv-media {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 4px;
+  position: relative;
+}
+
+.inv-media img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  transition: transform 0.35s var(--ease-out);
+}
+
+.inv-media:hover img {
+  transform: scale(1.03);
+}
+
+.inv-media-label {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.inv-card,
+.inv-table-scroll {
+  transition: box-shadow 0.25s var(--ease-out), border-color 0.25s ease;
+}
+
+.inv-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: rgba(0, 168, 198, 0.45);
+}
+
+/* Tabular numerals for rate figures */
+.inv-list li,
+.inv-table td,
+.inv-table th {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Status pills */
+.inv-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--cyan-soft);
+  color: var(--cyan-btn);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+/* Bottom clearance so the floating WhatsApp button never overlaps footer text */
+.site-footer {
+  padding-bottom: 96px;
+}
+
+@media (max-width: 1024px) {
+  .inv-media {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .inv-media {
+    grid-template-columns: 1fr;
+  }
+
+  .inv-media img {
+    height: 160px;
+  }
+
+  .chip-wa {
+    margin-left: 0;
+  }
+}
+
+@media print {
+  .jump-nav,
+  .inv-filterbar {
+    display: none !important;
+  }
+}
+
 /* Floating WhatsApp Button & Chooser */
 .wa-fab-wrap {
   position: fixed;

@@ -84,6 +84,14 @@
       </div>
     </section>
 
+    <nav class="jump-nav" aria-label="Project sections">
+      <div class="wrap jump-nav-inner">
+        <a href="#kn-gohar" class="jump-link active">KN Gohar Green City</a>
+        <a href="#gohar-complex" class="jump-link">Gohar Complex &amp; Mall</a>
+        <a href="#gohar-corner" class="jump-link">Gohar Green Corner</a>
+      </div>
+    </nav>
+
     <section class="sec sec-soft" id="projects">
       <div class="wrap">
         <div class="sec-head-center reveal">
@@ -92,8 +100,16 @@
           <p class="sec-sub">Browse inventory and variants for each project, then check current availability on WhatsApp.</p>
         </div>
 
+        <div class="inv-filterbar" role="group" aria-label="Filter by inventory type">
+          <button type="button" class="chip is-on" data-filter="all">All</button>
+          <button type="button" class="chip" data-filter="flats">Flats</button>
+          <button type="button" class="chip" data-filter="houses">Houses &amp; Villas</button>
+          <button type="button" class="chip" data-filter="shops">Shops</button>
+          <button type="button" class="chip chip-wa" id="waQuick">WhatsApp Inquiry</button>
+        </div>
+
         <!-- KN Gohar Green City -->
-        <div class="inv-project">
+        <div class="inv-project" id="kn-gohar" data-project="kn-gohar">
           <div class="inv-project-head">
             <div>
               <span class="eyebrow eyebrow-cyan">Project 01</span>
@@ -104,7 +120,7 @@
           </div>
 
           <div class="inv-cards">
-            <article class="feature-card inv-card">
+            <article class="feature-card inv-card" data-cat="flats">
               <h4>SB Flats (by Series &amp; Facing)</h4>
               <ul class="inv-list">
                 <li><strong>Lily</strong> (1-Bed Lounge) &middot; PKR 55 Lakh <span class="inv-note inv-tag">Ground / floor availability</span></li>
@@ -113,7 +129,7 @@
                 <li><strong>Rose</strong> — 2-Bed Lounge, Road-Facing &middot; Demand ~PKR 76 Lakh</li>
               </ul>
             </article>
-            <article class="feature-card inv-card">
+            <article class="feature-card inv-card" data-cat="flats">
               <h4>Main Commercial Area Flats</h4>
               <ul class="inv-list">
                 <li><strong>1-Bed Lounge</strong> &middot; PKR 46–50 Lakh</li>
@@ -121,7 +137,7 @@
                 <li><strong>3-Bed Lounge</strong> &middot; PKR 125–130 Lakh (1.25–1.30 Cr)</li>
               </ul>
             </article>
-            <article class="feature-card inv-card">
+            <article class="feature-card inv-card" data-cat="houses">
               <h4>Houses &amp; Bungalows</h4>
               <ul class="inv-list">
                 <li><strong>80 Sq. Yds. House</strong> &middot; PKR 140–150 Lakh (1.40–1.50 Cr)</li>
@@ -133,10 +149,17 @@
             </article>
           </div>
           <p class="inv-note inv-pricing-note">Rates reflect current on-ground demand and negotiation ranges (excluding transfer / NOC fees where applicable).</p>
+
+          <div class="inv-media" aria-label="KN Gohar Green City previews">
+            <img src="assets/images/80sq.webp" alt="80 Sq. Yds. villa, KN Gohar Green City" loading="lazy">
+            <img src="assets/images/flat-kngohargreencity.jfif" alt="Lounge flat, KN Gohar Green City" loading="lazy">
+            <img src="assets/images/gohar-green-city-2.jpg" alt="120 Sq. Yds. bungalow, KN Gohar Green City" loading="lazy">
+            <span class="inv-media-label">KN Gohar Green City</span>
+          </div>
         </div>
 
         <!-- Gohar Complex & Shopping Mall -->
-        <div class="inv-project">
+        <div class="inv-project" id="gohar-complex" data-project="gohar-complex">
           <div class="inv-project-head">
             <div>
               <span class="eyebrow eyebrow-cyan">Project 02</span>
@@ -147,14 +170,14 @@
           </div>
 
           <div class="inv-cards">
-            <article class="feature-card inv-card">
+            <article class="feature-card inv-card" data-cat="flats">
               <h4>Towers &amp; Apartments (Summary)</h4>
               <ul class="inv-list">
                 <li>5 towers with Type A (5-Room), Type B (4-Room), Type B1 (3-Room)</li>
                 <li>3-Bed DD Luxury Apartments, 1,251–1,350 sq. ft.</li>
               </ul>
             </article>
-            <article class="feature-card inv-card">
+            <article class="feature-card inv-card" data-cat="shops">
               <h4>Commercial</h4>
               <ul class="inv-list">
                 <li>Ground-floor shopping mall units</li>
@@ -162,7 +185,7 @@
             </article>
           </div>
 
-          <div class="inv-table-scroll">
+          <div class="inv-table-scroll" data-cat="flats">
           <table class="inv-table">
             <caption>Gohar Complex &amp; Shopping Mall — Residential &amp; Commercial</caption>
             <thead>
@@ -186,13 +209,20 @@
                 <td>PKR 1.59 – 1.75 Crore</td>
                 <td>3-side corner / west-open / road-facing options</td>
               </tr>
-            </tbody>
+</tbody>
             </table>
             </div>
+
+          <div class="inv-media" aria-label="Gohar Complex previews">
+            <img src="assets/images/gohar-complex.jpg" alt="Gohar Complex apartment" loading="lazy">
+            <img src="assets/images/gohar-complex-2.webp" alt="Gohar Complex family flat" loading="lazy">
+            <img src="assets/images/gohar-complex-2-1024x576.jpg" alt="Gohar Complex tower" loading="lazy">
+            <span class="inv-media-label">Gohar Complex &amp; Shopping Mall</span>
+          </div>
           </div>
 
         <!-- Gohar Green Corner & Shopping Center -->
-        <div class="inv-project">
+        <div class="inv-project" id="gohar-corner" data-project="gohar-corner">
           <div class="inv-project-head">
             <div>
               <span class="eyebrow eyebrow-cyan">Project 03</span>
@@ -202,9 +232,9 @@
             <a class="btn btn-primary" href="https://wa.me/923128691830?text=Assalam-o-Alaikum%2C%20I%20would%20like%20to%20check%20current%20availability%20and%20terms%20for%20Gohar%20Green%20Corner%20%26%20Shopping%20Center." target="_blank" rel="noopener noreferrer">Check Current Availability on WhatsApp</a>
           </div>
 
-          <div class="inv-table-scroll">
-            <table class="inv-table">
-              <caption>Commercial Shops — Gohar Green Corner &amp; Shopping Center</caption>
+<div class="inv-table-scroll" data-cat="shops">
+          <table class="inv-table">
+            <caption>Commercial Shops — Gohar Green Corner &amp; Shopping Center</caption>
             <thead>
               <tr>
                 <th scope="col">Unit / Floor</th>
@@ -235,6 +265,13 @@
 </tbody>
             </table>
             </div>
+
+          <div class="inv-media" aria-label="Gohar Green Corner previews">
+            <img src="assets/images/gohar-green-corner-1.jpg" alt="Corner retail unit, Gohar Green Corner" loading="lazy">
+            <img src="assets/images/green-corner-1-1024x880.jpg" alt="Park-facing shop, Gohar Green Corner" loading="lazy">
+            <img src="assets/images/gohar-green-corner-2.webp" alt="Commercial unit, Gohar Green Corner" loading="lazy">
+            <span class="inv-media-label">Gohar Green Corner &amp; Shopping Center</span>
+          </div>
           </div>
         </div>
       </div>
@@ -316,5 +353,51 @@
   </div>
 
   <script src="js/main.js"></script>
+  <script>
+    (function () {
+      // Sticky jump nav: active-section highlight via IntersectionObserver
+      var links = Array.prototype.slice.call(document.querySelectorAll('.jump-link'));
+      var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+      if ('IntersectionObserver' in window && sections.length) {
+        var navObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id); });
+            }
+          });
+        }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+        sections.forEach(function (s) { navObserver.observe(s); });
+      }
+
+      // Filter chips: All / Flats / Houses & Villas / Shops
+      var chips = Array.prototype.slice.call(document.querySelectorAll('.inv-filterbar .chip'));
+      var targets = Array.prototype.slice.call(document.querySelectorAll('.inv-card, .inv-table-scroll'));
+      function applyFilter(cat) {
+        targets.forEach(function (el) {
+          var show = cat === 'all' || el.getAttribute('data-cat') === cat;
+          el.style.display = show ? '' : 'none';
+        });
+      }
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) { c.classList.toggle('is-on', c === chip); });
+          applyFilter(chip.getAttribute('data-filter'));
+        });
+      });
+
+      // Quick WhatsApp prefill that includes the selected category/tier
+      var waBtn = document.getElementById('waQuick');
+      if (waBtn) {
+        waBtn.addEventListener('click', function () {
+          var active = chips.filter(function (c) { return c.classList.contains('is-on'); })[0];
+          var cat = active ? active.getAttribute('data-filter') : 'all';
+          var label = cat === 'all' ? 'All inventory' : (cat === 'houses' ? 'Houses & Villas' : (cat === 'shops' ? 'Shops' : 'Flats'));
+          var text = 'Assalam-o-Alaikum Al-Rehmat Real Estate, I would like to check availability and pricing for ' + label + ' across your projects.';
+          var url = 'https://wa.me/923128691830?text=' + encodeURIComponent(text);
+          window.open(url, '_blank', 'noopener,noreferrer');
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
