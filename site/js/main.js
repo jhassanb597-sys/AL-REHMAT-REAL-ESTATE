@@ -1102,24 +1102,33 @@ if (waFab && waFabMenu) {
   });
 }
 
-$('#telF').href = 'tel:+' + WA;
-$('#telF').textContent = PHONE;
-if ($('#telF2')) {
-  $('#telF2').href = 'tel:+' + WA2;
-  $('#telF2').textContent = PHONE2;
+const telF = $('#telF');
+if (telF) {
+  telF.href = 'tel:+' + WA;
+  telF.textContent = PHONE;
 }
-$('#yr').textContent = new Date().getFullYear();
+const telF2 = $('#telF2');
+if (telF2) {
+  telF2.href = 'tel:+' + WA2;
+  telF2.textContent = PHONE2;
+}
+const yrEl = $('#yr');
+if (yrEl) yrEl.textContent = new Date().getFullYear();
 
-$('#nl').addEventListener('submit', e => {
-  e.preventDefault();
-  $('#nlm').textContent = 'Subscribed. Watch your inbox for new Karachi listings.';
-  e.target.reset();
-});
+const nlForm = $('#nl');
+if (nlForm) {
+  nlForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const nlm = $('#nlm');
+    if (nlm) nlm.textContent = 'Subscribed. Watch your inbox for new Karachi listings.';
+    e.target.reset();
+  });
+}
 
 /* Header Scroll State & IntersectionObserver Reveals */
 const header = $('#siteHeader');
 window.addEventListener('scroll', () => {
-  header.classList.toggle('scrolled', window.scrollY > 60);
+  if (header) header.classList.toggle('scrolled', window.scrollY > 60);
 }, { passive: true });
 
 function initReveals() {
