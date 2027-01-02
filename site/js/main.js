@@ -907,9 +907,9 @@ function listForm() {
       <div><label for="o1">Full name</label><input id="o1" required></div>
       <div><label for="o2">Mobile / WhatsApp</label><input id="o2" type="tel" required pattern="[0-9+\\s-]{10,16}" placeholder="03XX XXXXXXX"></div>
       <div><label for="o8">Email (optional)</label><input id="o8" type="email" placeholder="you@example.com"></div>
-      <div><label for="o3">I want to</label><select id="o3"><option>Sell</option><option>Rent out</option></select></div>
-      <div><label for="o4">Property type</label><select id="o4">${Object.values(TL).map(t => `<option>${t}</option>`).join('')}</select></div>
-      <div><label for="o5">Location / Project</label><select id="o5">${LOCS.slice(1).map(l => `<option>${l}</option>`).join('')}</select></div>
+      <div><label for="o3">Request / Purpose</label><select id="o3"><option>Sell Request</option><option>Purchase Request</option><option>Rent</option></select></div>
+      <div><label for="o4">Property / Inventory Type</label><select id="o4"><option>House / Bungalow</option><option>Villa</option><option>Flat / Apartment</option><option>Shop / Commercial</option><option>Plot / Land</option><option>Other</option></select></div>
+      <div><label for="o5">Project / Location</label><select id="o5"><option>KN Gohar Green City</option><option>Gohar Complex</option><option>Gohar Green Corner</option><option>Other / Specify</option></select></div>
       <div><label for="o6">Size / Area (Sq. Yds. / Sq. Ft.)</label><input id="o6" required placeholder="e.g. 500 Sq. Yds."></div>
       <div class="w"><label for="o7">Demand / Budget & Notes</label><textarea id="o7" rows="3"></textarea></div>
       <button type="submit" class="btn btn-primary w">Request Valuation</button>
@@ -940,9 +940,9 @@ function listForm() {
     if (name) lines.push(`• Name: ${name}`);
     if (phone) lines.push(`• Phone: ${phone}`);
     if (email) lines.push(`• Email: ${email}`);
-    if (purpose) lines.push(`• I want to: ${purpose}`);
-    if (type) lines.push(`• Property Type: ${type}`);
-    if (location) lines.push(`• Location / Project: ${location}`);
+    if (purpose) lines.push(`• Request Type: ${purpose}`);
+    if (type) lines.push(`• Inventory Type: ${type}`);
+    if (location) lines.push(`• Project / Location: ${location}`);
     if (size) lines.push(`• Size / Area: ${size}`);
     if (notes) lines.push(`• Notes: ${notes}`);
 
