@@ -1881,6 +1881,59 @@ textarea {
   color: var(--ink);
 }
 
+/* Projects & Inventory Guide commercial table */
+.inv-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.inv-table caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy-950);
+  padding: 0 0 12px;
+}
+
+.inv-table th,
+.inv-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.inv-table thead th {
+  background: var(--navy-950);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.inv-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.inv-table tbody tr:nth-child(even) {
+  background: #F6FAFC;
+}
+
+.inv-table td:first-child {
+  font-weight: 600;
+  color: var(--ink);
+}
+
 .inv-note {
   margin: 14px 0 0;
   font-size: 12.5px;
