@@ -321,13 +321,15 @@ const B = $('#pmax');
 const budgetBtn = $('#budgetBtn');
 const budgetPopover = $('#budgetPopover');
 
-L.innerHTML = '<option value="">All Karachi</option>' + LOCS.map(l => `<option value="${l}">${l}</option>`).join('');
-T.innerHTML = '<option value="">All types</option>' +
-  '<option value="house">House / Bungalow</option>' +
-  '<option value="villa">Villa</option>' +
-  '<option value="apartment">Flat / Apartment</option>' +
-  '<option value="commercial">Shop / Commercial</option>' +
-  '<option value="plot">Plot / Land</option>';
+if (L && T) {
+  L.innerHTML = '<option value="">All Karachi</option>' + LOCS.map(l => `<option value="${l}">${l}</option>`).join('');
+  T.innerHTML = '<option value="">All types</option>' +
+    '<option value="house">House / Bungalow</option>' +
+    '<option value="villa">Villa</option>' +
+    '<option value="apartment">Flat / Apartment</option>' +
+    '<option value="commercial">Shop / Commercial</option>' +
+    '<option value="plot">Plot / Land</option>';
+}
 
 function updateRangeLabels() {
   const s = SC[pur];
@@ -489,6 +491,7 @@ function typeMatches(p, value) {
 }
 
 function render() {
+  if (!$('#grid') || !$('#cnt')) return;
   const s = SC[pur];
   const lo = s[+A.value];
   const hi = s[+B.value];
@@ -586,23 +589,25 @@ if (resetPageBtn) {
   });
 }
 
-[L, T].forEach(el => el.addEventListener('change', render));
+if (L && T && A && B && $('#budgetReset')) {
+  [L, T].forEach(el => el.addEventListener('change', render));
 
-A.addEventListener('input', () => {
-  if (+A.value > +B.value) B.value = A.value;
-  render();
-});
+  A.addEventListener('input', () => {
+    if (+A.value > +B.value) B.value = A.value;
+    render();
+  });
 
-B.addEventListener('input', () => {
-  if (+B.value < +A.value) A.value = B.value;
-  render();
-});
+  B.addEventListener('input', () => {
+    if (+B.value < +A.value) A.value = B.value;
+    render();
+  });
 
-$('#budgetReset').addEventListener('click', () => {
-  A.value = 0;
-  B.value = 9;
-  render();
-});
+  $('#budgetReset').addEventListener('click', () => {
+    A.value = 0;
+    B.value = 9;
+    render();
+  });
+}
 
 budgetBtn.addEventListener('click', e => {
   e.stopPropagation();
