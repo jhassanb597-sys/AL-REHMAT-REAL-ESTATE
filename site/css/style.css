@@ -1884,12 +1884,24 @@ textarea {
 /* Projects & Inventory Guide commercial table */
 .inv-table {
   width: 100%;
+  min-width: 640px;
   border-collapse: collapse;
   background: #FFFFFF;
   border: 1px solid var(--line);
   border-radius: 14px;
   overflow: hidden;
   box-shadow: var(--shadow-sm);
+}
+
+.inv-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 14px;
+}
+
+.inv-table-scroll .inv-table {
+  min-width: 640px;
 }
 
 .inv-table caption {
@@ -1951,14 +1963,11 @@ textarea {
 }
 
 .inv-tag {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: var(--cyan-soft);
-  color: var(--cyan-btn);
-  font-size: 11px;
-  font-weight: 600;
+  display: inline;
+  margin-left: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
   white-space: nowrap;
 }
 
@@ -2671,6 +2680,42 @@ textarea {
 .footer-legal {
   display: flex;
   gap: 20px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 560px) {
+  .footer-bottom {
+    align-items: flex-start;
+  }
+
+  .footer-legal {
+    gap: 12px;
+  }
+}
+
+@media print {
+  .site-header,
+  .wa-fab-wrap,
+  .hero,
+  .listings-foot,
+  .inv-project-head > .btn,
+  .skip-link {
+    display: none !important;
+  }
+
+  .inv-table-scroll {
+    overflow: visible !important;
+  }
+
+  .inv-table {
+    min-width: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .footer-bottom {
+    margin-top: 24px;
+    padding-top: 14px;
+  }
 }
 
 /* Floating WhatsApp Button & Chooser */
